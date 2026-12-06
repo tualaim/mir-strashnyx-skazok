@@ -1,0 +1,247 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #121212;
+  color: #e0e0e0;
+  line-height: 1.6;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px;
+}
+nav { margin-bottom: 20px; }
+.back-link { color: #ff8a80; text-decoration: none; font-weight: bold; }
+.back-link:hover { text-decoration: underline; }
+header { text-align: center; border-bottom: 2px solid #b71c1c; padding-bottom: 25px; margin-bottom: 30px; }
+.header-band-photo { width: 100%; max-height: 360px; object-fit: cover; border-radius: 8px; margin-bottom: 18px; background-color: #1e1e1e; }
+h1 { color: #ff5252; font-size: 2.3em; margin: 0 0 5px 0; text-transform: uppercase; letter-spacing: 2px; }
+.subtitle { color: #9e9e9e; font-style: italic; margin: 0; }
+.members-box { background-color: #1e1e1e; border: 1px solid #333; border-left: 4px solid #ff5252; border-radius: 6px; padding: 20px; margin-bottom: 30px; }
+.members-box h2 { color: #fff; margin: 0 0 12px 0; font-size: 1.3em; }
+.members-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 20px; }
+.members-list strong { color: #ff8a80; }
+.album { background-color: #1e1e1e; border-left: 4px solid #b71c1c; border-radius: 8px; padding: 20px 24px; margin-bottom: 22px; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+.album-left h2 { color: #fff; margin: 0 0 4px 0; font-size: 1.35em; }
+.year { color: #ff8a80; font-weight: bold; font-size: 0.9em; margin-bottom: 12px; }
+.album-cover { width: 220px; height: 220px; object-fit: cover; border-radius: 6px; display: block; background-color: #2a2a2a; }
+.album-tracks { min-width: 0; }
+.album-tracks ol { margin: 0; padding-left: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+.album-tracks li { font-size: 0.95em; cursor: pointer; transition: color 0.2s ease; }
+.album-tracks li:hover { color: #ff5252; text-decoration: underline; }
+@media (max-width: 720px) {
+  .album { grid-template-columns: 1fr; }
+  .album-tracks ol { grid-template-columns: 1fr; }
+}
+footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #333; color: #757575; font-size: 0.9em; }
+
+/* Всплывающее окно */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+.modal-window { background-color: #1e1e1e; border: 1px solid #333; border-top: 4px solid #b71c1c; border-radius: 8px; max-width: 600px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; padding: 25px; position: relative; }
+.modal-close { position: absolute; top: 15px; right: 18px; background: none; border: none; color: #9e9e9e; font-size: 28px; cursor: pointer; }
+.modal-lyrics {
+  overflow-y: auto;
+  white-space: pre-wrap; /* Именно эта строчка сохраняет переносы строк! */
+  line-height: 1.7;
+  font-size: 1.05em;
+  color: #f0f0f0;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+}
+
+.modal-close:hover { color: #ff5252; }
+.modal-title { color: #ff5252; margin: 0 0 15px 0; padding-right: 30px; }
+/* Кастомный тёмно-красный аудиоплеер */
+.custom-player {
+  background-color: #141414;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.play-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #b71c1c;
+  color: #ffffff;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.play-btn:hover {
+  background-color: #ff5252;
+  transform: scale(1.05);
+}
+
+.time-display {
+  font-size: 0.85em;
+  color: #bdbdbd;
+  font-variant-numeric: tabular-nums;
+  min-width: 82px;
+  text-align: center;
+}
+
+/* Ползунок перемотки и громкости */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #333333;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+#seekSlider {
+  flex: 1;
+}
+
+#volumeSlider {
+  width: 75px;
+}
+
+/* Круглый бегунок ползунка (для Chrome, Edge, Яндекс.Браузера) */
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff5252;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(255, 82, 82, 0.6);
+  transition: transform 0.15s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Круглый бегунок ползунка (для Firefox) */
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff5252;
+  border: none;
+  cursor: pointer;
+}
+
+.volume-icon {
+  color: #9e9e9e;
+  font-size: 1.1em;
+  user-select: none;
+}
+
+@media (max-width: 500px) {
+  #volumeSlider, .volume-icon {
+    display: none;
+  }
+}
+/* Панель рандомайзера под шапкой */
+.random-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.random-btn {
+  background-color: #b71c1c;
+  color: #ffffff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 4px 10px rgba(183, 28, 28, 0.3);
+}
+
+.random-btn:hover {
+  background-color: #ff5252;
+  transform: translateY(-2px);
+}
+
+.shuffle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #bdbdbd;
+  font-size: 0.95em;
+  cursor: pointer;
+  user-select: none;
+  background-color: #1e1e1e;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #333;
+}
+
+.shuffle-label input {
+  accent-color: #ff5252;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Кнопка случайного трека внутри альбома (под обложкой) */
+.album-random-btn {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #262626;
+  color: #ff8a80;
+  border: 1px solid #444;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 0.85em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.album-random-btn:hover {
+  background-color: #b71c1c;
+  color: #ffffff;
+  border-color: #b71c1c;
+}
+
+/* Кнопки Предыдущая / Следующая в плеере */
+.nav-track-btn {
+  background: none;
+  border: 1px solid #444;
+  color: #e0e0e0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-track-btn:hover {
+  border-color: #ff5252;
+  color: #ff5252;
+}
+
+.modal-subtitle {
+  color: #9e9e9e;
+  font-size: 0.9em;
+  margin: -10px 0 14px 0;
+}
