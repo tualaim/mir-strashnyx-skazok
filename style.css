@@ -623,4 +623,124 @@ footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1p
   margin-bottom: 25px;
   border: 1px dashed #333;
 }
+/* ==========================================
+   НИЖНИЙ ФОНОВЫЙ МИНИ-ПЛЕЕР
+   ========================================== */
+.mini-player {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(20, 20, 24, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid #ff5252;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  z-index: 950;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.8);
+}
+
+.mini-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-width: 160px;
+  max-width: 280px;
+}
+
+.mini-info:hover .mini-title {
+  color: #ff5252;
+  text-decoration: underline;
+}
+
+.mini-cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  background-color: #2a2a2a;
+  flex-shrink: 0;
+}
+
+.mini-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mini-title {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.95em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-hint {
+  color: #9e9e9e;
+  font-size: 0.78em;
+}
+
+.mini-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 650px;
+}
+
+.mini-play-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ff5252;
+  color: #fff;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-play-btn:hover {
+  background: #ff1744;
+}
+
+#miniSeekSlider {
+  flex: 1;
+}
+
+.mini-stop-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #bdbdbd;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.mini-stop-btn:hover {
+  background: #b71c1c;
+  color: #ffffff;
+}
+
+/* Отступ снизу страницы, чтобы мини-плеер не перекрывал подвал сайта */
+body {
+  padding-bottom: 85px;
+}
+
+@media (max-width: 650px) {
+  .mini-time, .mini-hint { display: none; }
+  .mini-info { max-width: 140px; }
+}
 

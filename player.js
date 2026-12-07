@@ -82,6 +82,28 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="modalLyrics" class="modal-lyrics"></div>
       </div>
     </div>
+    <!-- Нижний фоновый мини-плеер -->
+    <div id="miniPlayer" class="mini-player">
+      <div id="miniInfoBtn" class="mini-info" title="Нажмите, чтобы открыть текст песни">
+        <img id="miniCover" class="mini-cover" src="" alt="">
+        <div class="mini-text">
+          <div id="miniTitle" class="mini-title">Название песни</div>
+          <div class="mini-hint">📄 Открыть текст</div>
+        </div>
+      </div>
+
+      <div class="mini-controls">
+        <button id="miniPrevBtn" class="nav-track-btn" title="Предыдущая">⏮</button>
+        <button id="miniPlayBtn" class="mini-play-btn" title="Пауза / Играть">▶</button>
+        <button id="miniNextBtn" class="nav-track-btn" title="Следующая">⏭</button>
+               <span id="miniCurrentTime" class="time-label mini-time">0:00</span>
+        <input type="range" id="miniSeekSlider" class="slider" min="0" max="100" value="0" step="0.1">
+        <span id="miniDurationLabel" class="time-label mini-time">0:00</span>
+
+      </div>
+
+      <button id="miniStopBtn" class="mini-stop-btn" title="Выключить музыку">✕</button>
+    </div>
 
     <!-- Окно настроек рандомайзера -->
     <div id="filterModal" class="modal-overlay">
@@ -193,12 +215,17 @@ document.addEventListener('DOMContentLoaded', () => {
   let playQueue = [];
   let currentIndex = -1;
 
-  function getSongData(title) {
-    if (typeof songsData !== 'undefined' && songsData[title]) {
-      return songsData[title];
+   function getSongData(title, album = '') {
+    if (typeof songsData === 'undefined') return null;
+    // 1. Сначала ищем версию специально для этого альбома: "Мотоцикл (Акустический альбом)"
+    if (album && songsData[`${title} (${album})`]) {
+      return songsData[`${title} (${album})`];
     }
-    return null;
+    // 2. Иначе берём обычную версию по названию
+    return songsData[title] || null;
   }
+
+
 
   // Сбор плейлиста с учётом альбома, готовности и галочек в окне настроек
   function buildPlaylist(onlyAlbumIndex = null, onlyReady = false, useFilter = false) {
@@ -216,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (cb && !cb.checked) return;
         }
 
-        const data = getSongData(title);
+        const data = getSongData(title, albumTitle);
         const isReady = data && data.lyrics && !data.lyrics.startsWith('Вставьте текст');
 
         if (!onlyReady || isReady) {
@@ -290,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     currentIndex = index;
     const track = playQueue[currentIndex];
-    const data = getSongData(track.title);
+    const data = getSongData(track.title, track.album);
 
     modalTitle.textContent = track.title;
     modalSubtitle.textContent = track.album ? `${track.band} • Альбом «${track.album}»` : track.band;
@@ -329,7 +356,17 @@ document.addEventListener('DOMContentLoaded', () => {
       customPlayer.style.display = 'none';
     }
 
-    modal.style.display = 'flex';
+      // Если нижний фоновый плеер уже открыт — остаёмся в фоне и просто обновляем в нём название и обложку
+    if (typeof miniPlayer !== 'undefined' && miniPlayer.style.display === 'flex') {
+      miniTitle.textContent = track.title;
+      if (modalCover && modalCover.src && modalCover.style.display !== 'none') {
+        miniCover.src = modalCover.src;
+        miniCover.style.display = 'block';
+      }
+    } else {
+      modal.style.display = 'flex';
+    }
+
   }
 
   // Функция запуска рандомайзера группы с учётом выбранных настроек
@@ -463,14 +500,123 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   updateSliderFill(volumeSlider);
 
-  const closeModal = () => {
-    modal.style.display = 'none';
+    const miniPlayer = document.getElementById('miniPlayer');
+  const miniCover = document.getElementById('miniCover');
+  const miniTitle = document.getElementById('miniTitle');
+  const miniPlayBtn = document.getElementById('miniPlayBtn');
+  const miniCurrentTime = document.getElementById('miniCurrentTime');
+  const miniDurationLabel = document.getElementById('miniDurationLabel');
+  const miniSeekSlider = document.getElementById('miniSeekSlider');
+
+  let isDraggingSeek = false; // Флаг: тянет ли пользователь ползунок прямо сейчас
+
+  // Синхронизируем оба плеера (большой и нижний фоновый)
+  audio.addEventListener('play', () => {
+    playPauseBtn.textContent = '⏸';
+    miniPlayBtn.textContent = '⏸';
+    miniTitle.textContent = modalTitle.textContent;
+    if (modalCover.src && modalCover.style.display !== 'none') {
+      miniCover.src = modalCover.src;
+      miniCover.style.display = 'block';
+    }
+    if (modal.style.display === 'none') {
+      miniPlayer.style.display = 'flex';
+    }
+  });
+
+  audio.addEventListener('pause', () => {
+    playPauseBtn.textContent = '▶';
+    miniPlayBtn.textContent = '▶';
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    // Обновляем ползунки только если пользователь НЕ тянет их мышкой в этот момент
+    if (audio.duration && !isDraggingSeek) {
+      seekSlider.max = audio.duration;
+      seekSlider.value = audio.currentTime;
+      updateSliderFill(seekSlider);
+      currentTimeLabel.textContent = formatTime(audio.currentTime);
+      durationLabel.textContent = formatTime(audio.duration);
+
+      miniSeekSlider.max = audio.duration;
+      miniSeekSlider.value = audio.currentTime;
+      updateSliderFill(miniSeekSlider);
+      miniCurrentTime.textContent = formatTime(audio.currentTime);
+      miniDurationLabel.textContent = formatTime(audio.duration);
+    }
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    seekSlider.max = audio.duration;
+    miniSeekSlider.max = audio.duration;
+    currentTimeLabel.textContent = '0:00';
+    durationLabel.textContent = formatTime(audio.duration);
+    miniCurrentTime.textContent = '0:00';
+    miniDurationLabel.textContent = formatTime(audio.duration);
+    updateSliderFill(seekSlider);
+    updateSliderFill(miniSeekSlider);
+  });
+
+  // Пока тянем ползунок в большом плеере — меняем только цифры времени и красную полосу, звук не дёргаем
+  seekSlider.addEventListener('input', () => {
+    isDraggingSeek = true;
+    updateSliderFill(seekSlider);
+    currentTimeLabel.textContent = formatTime(seekSlider.value);
+  });
+
+  // Когда ОТПУСТИЛИ ползунок — перематываем песню на выбранную секунду
+  seekSlider.addEventListener('change', () => {
+    audio.currentTime = seekSlider.value;
+    isDraggingSeek = false;
+  });
+
+  // То же самое для ползунка в нижнем фоновом плеере
+  miniSeekSlider.addEventListener('input', () => {
+    isDraggingSeek = true;
+    updateSliderFill(miniSeekSlider);
+    miniCurrentTime.textContent = formatTime(miniSeekSlider.value);
+  });
+
+  miniSeekSlider.addEventListener('change', () => {
+    audio.currentTime = miniSeekSlider.value;
+    isDraggingSeek = false;
+  });
+
+  volumeSlider.addEventListener('input', () => {
+    audio.volume = volumeSlider.value;
+    updateSliderFill(volumeSlider);
+  });
+  updateSliderFill(volumeSlider);
+
+  // Кнопки нижнего фонового плеера
+  miniPlayBtn.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
+  document.getElementById('miniPrevBtn').addEventListener('click', () => openSongFromQueue(currentIndex - 1));
+  document.getElementById('miniNextBtn').addEventListener('click', () => openSongFromQueue(currentIndex + 1));
+
+  // Клик по названию в нижнем плеере снова открывает окно с текстом
+  document.getElementById('miniInfoBtn').addEventListener('click', () => {
+    miniPlayer.style.display = 'none';
+    modal.style.display = 'flex';
+  });
+
+  // Кнопка ✕ в нижнем плеере полностью останавливает музыку
+  document.getElementById('miniStopBtn').addEventListener('click', () => {
+    miniPlayer.style.display = 'none';
     audio.pause();
     audio.currentTime = 0;
+  });
+
+  // Закрытие большого окна теперь НЕ останавливает музыку, а сворачивает её в фон!
+  const closeModal = () => {
+    modal.style.display = 'none';
+    if (audio.src && !audio.paused) {
+      miniPlayer.style.display = 'flex';
+    }
   };
 
   document.getElementById('closeModal').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
   // 5. Живой поиск по названиям песен и текстам
   const randomBar = document.querySelector('.random-bar');
   const mainEl = document.querySelector('main');
@@ -502,7 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         albumEl.querySelectorAll('ol li').forEach(li => {
           const title = li.textContent.trim();
-          const data = getSongData(title);
+         const data = getSongData(title, albumEl.querySelector('h2').textContent.trim());
           const lyrics = (data && data.lyrics && !data.lyrics.startsWith('Вставьте текст'))
             ? data.lyrics.toLowerCase()
             : '';
