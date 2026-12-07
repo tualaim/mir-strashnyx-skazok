@@ -32,64 +32,180 @@ h1 { color: #ff5252; font-size: 2.3em; margin: 0 0 5px 0; text-transform: upperc
 }
 footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #333; color: #757575; font-size: 0.9em; }
 
-/* Всплывающее окно */
-.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
-.modal-window { background-color: #1e1e1e; border: 1px solid #333; border-top: 4px solid #b71c1c; border-radius: 8px; max-width: 600px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; padding: 25px; position: relative; }
-.modal-close { position: absolute; top: 15px; right: 18px; background: none; border: none; color: #9e9e9e; font-size: 28px; cursor: pointer; }
-.modal-lyrics {
-  overflow-y: auto;
-  white-space: pre-wrap; /* Именно эта строчка сохраняет переносы строк! */
-  line-height: 1.7;
-  font-size: 1.05em;
-  color: #f0f0f0;
-  border-top: 1px solid #333;
-  padding-top: 15px;
-}
-
-.modal-close:hover { color: #ff5252; }
-.modal-title { color: #ff5252; margin: 0 0 15px 0; padding-right: 30px; }
-/* Кастомный тёмно-красный аудиоплеер */
-.custom-player {
-  background-color: #141414;
-  border: 1px solid #333;
-  border-radius: 8px;
-  padding: 14px 16px;
-  margin-bottom: 18px;
-  display: flex;
+/* ==========================================
+   СОВРЕМЕННЫЙ ВСПЛЫВАЮЩИЙ ПЛЕЕР
+   ========================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 8, 10, 0.88);
+  backdrop-filter: blur(8px); /* Размытие заднего фона */
+  z-index: 1000;
+  justify-content: center;
   align-items: center;
-  gap: 14px;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-.play-btn {
-  width: 42px;
-  height: 42px;
+.modal-window {
+  background: linear-gradient(160deg, #242429 0%, #141417 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid #ff5252;
+  border-radius: 16px;
+  max-width: 620px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background-color: #b71c1c;
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
   border: none;
-  font-size: 16px;
+  color: #bdbdbd;
+  font-size: 22px;
   cursor: pointer;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: #ff5252;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* Шапка плеера: мини-обложка + название трека */
+.modal-header-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding-right: 35px;
+}
+
+.modal-cover {
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  background-color: #2a2a2a;
+}
+
+.modal-title {
+  color: #ffffff;
+  margin: 0 0 4px 0;
+  font-size: 1.45em;
+  line-height: 1.25;
+}
+
+.modal-subtitle {
+  color: #ff8a80;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+/* Блок управления плеером */
+.custom-player {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Верхняя полоса плеера: таймер + ползунок перемотки */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.time-label {
+  font-size: 0.8em;
+  color: #9e9e9e;
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+}
+
+/* Нижняя полоса плеера: кнопки по центру + громкость справа */
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.main-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 auto;
+}
+
+.play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff5252 0%, #b71c1c 100%);
+  color: #ffffff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(255, 82, 82, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .play-btn:hover {
-  background-color: #ff5252;
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(255, 82, 82, 0.7);
 }
 
-.time-display {
-  font-size: 0.85em;
-  color: #bdbdbd;
-  font-variant-numeric: tabular-nums;
-  min-width: 82px;
-  text-align: center;
+.nav-track-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  color: #e0e0e0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-/* Ползунок перемотки и громкости */
+.nav-track-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ff5252;
+}
+
+/* Ползунки */
 .slider {
   -webkit-appearance: none;
   appearance: none;
@@ -104,144 +220,407 @@ footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1p
   flex: 1;
 }
 
-#volumeSlider {
-  width: 75px;
+.volume-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Круглый бегунок ползунка (для Chrome, Edge, Яндекс.Браузера) */
+#volumeSlider {
+  width: 70px;
+}
+
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background: #ff5252;
+  background: #ffffff;
+  border: 3px solid #ff5252;
   cursor: pointer;
-  box-shadow: 0 0 6px rgba(255, 82, 82, 0.6);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
   transition: transform 0.15s ease;
 }
 
 .slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
+  transform: scale(1.25);
 }
 
-/* Круглый бегунок ползунка (для Firefox) */
-.slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ff5252;
-  border: none;
-  cursor: pointer;
-}
-
-.volume-icon {
+/* Плашка «Далее» */
+.up-next-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 9px 14px;
+  margin-bottom: 14px;
+  font-size: 0.88em;
   color: #9e9e9e;
-  font-size: 1.1em;
-  user-select: none;
-}
-
-@media (max-width: 500px) {
-  #volumeSlider, .volume-icon {
-    display: none;
-  }
-}
-/* Панель рандомайзера под шапкой */
-.random-bar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
-}
-
-.random-btn {
-  background-color: #b71c1c;
-  color: #ffffff;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 6px;
-  font-size: 1em;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-  box-shadow: 0 4px 10px rgba(183, 28, 28, 0.3);
-}
-
-.random-btn:hover {
-  background-color: #ff5252;
-  transform: translateY(-2px);
-}
-
-.shuffle-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #bdbdbd;
-  font-size: 0.95em;
-  cursor: pointer;
-  user-select: none;
-  background-color: #1e1e1e;
-  padding: 10px 16px;
-  border-radius: 6px;
-  border: 1px solid #333;
 }
 
-.shuffle-label input {
-  accent-color: #ff5252;
-  width: 16px;
-  height: 16px;
+.up-next-title {
+  color: #e0e0e0;
+  font-weight: bold;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-/* Кнопка случайного трека внутри альбома (под обложкой) */
-.album-random-btn {
-  display: block;
+.up-next-title:hover {
+  color: #ff5252;
+  text-decoration: underline;
+}
+
+/* Текст песни с аккуратной полосой прокрутки */
+.modal-lyrics {
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.75;
+  font-size: 1.05em;
+  color: #eeeeee;
+  padding: 16px 12px 4px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-lyrics::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-lyrics::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+@media (max-width: 550px) {
+  .volume-box { display: none; }
+  .modal-window { padding: 20px 18px; }
+  .modal-cover { width: 60px; height: 60px; }
+}
+/* ==========================================
+   ИНДИВИДУАЛЬНЫЕ ТЕМЫ ДЛЯ КАЖДОГО АЛЬБОМА
+   ========================================== */
+
+/* 1. Камнем по голове (1996) — Классический панк-красный */
+.album-1996 {
+  border-left-color: #d32f2f;
+  background: linear-gradient(145deg, #241616 0%, #1a1a1a 100%);
+}
+.album-1996 .year, .album-1996 .album-tracks li:hover { color: #ff5252; }
+.album-1996 .album-random-btn { background-color: #b71c1c; color: #fff; border-color: #d32f2f; }
+
+/* 2. Будь как дома, Путник... (1997) — Лесной изумрудный */
+.album-1997 {
+  border-left-color: #2e7d32;
+  background: linear-gradient(145deg, #162218 0%, #1a1a1a 100%);
+}
+.album-1997 .year, .album-1997 .album-tracks li:hover { color: #69f0ae; }
+.album-1997 .album-random-btn { background-color: #1b5e20; color: #fff; border-color: #2e7d32; }
+
+/* 3. Акустический альбом (1999) — Тёплый янтарно-золотой */
+.album-1999 {
+  border-left-color: #f57c00;
+  background: linear-gradient(145deg, #241d14 0%, #1a1a1a 100%);
+}
+.album-1999 .year, .album-1999 .album-tracks li:hover { color: #ffb74d; }
+.album-1999 .album-random-btn { background-color: #e65100; color: #fff; border-color: #f57c00; }
+
+/* 4. Герои и Злодеи (2000) — Мистический фиолетовый */
+.album-2000 {
+  border-left-color: #7b1fa2;
+  background: linear-gradient(145deg, #1f1624 0%, #1a1a1a 100%);
+}
+.album-2000 .year, .album-2000 .album-tracks li:hover { color: #ce93d8; }
+.album-2000 .album-random-btn { background-color: #4a148c; color: #fff; border-color: #7b1fa2; }
+
+/* 5. Как в старой сказке (2001) — Глубокий сине-бирюзовый */
+.album-2001 {
+  border-left-color: #0288d1;
+  background: linear-gradient(145deg, #141f26 0%, #1a1a1a 100%);
+}
+.album-2001 .year, .album-2001 .album-tracks li:hover { color: #4fc3f7; }
+.album-2001 .album-random-btn { background-color: #01579b; color: #fff; border-color: #0288d1; }
+
+/* 6. Жаль, нет ружья (2002) — Жжёный оранжево-медный */
+.album-2002 {
+  border-left-color: #e64a19;
+  background: linear-gradient(145deg, #261814 0%, #1a1a1a 100%);
+}
+.album-2002 .year, .album-2002 .album-tracks li:hover { color: #ff8a65; }
+.album-2002 .album-random-btn { background-color: #bf360c; color: #fff; border-color: #e64a19; }
+
+/* 7. Бунт на корабле (2004) — Морской стальной синий */
+.album-2004 {
+  border-left-color: #303f9f;
+  background: linear-gradient(145deg, #151826 0%, #1a1a1a 100%);
+}
+.album-2004 .year, .album-2004 .album-tracks li:hover { color: #7986cb; }
+.album-2004 .album-random-btn { background-color: #1a237e; color: #fff; border-color: #303f9f; }
+
+/* 8. Продавец кошмаров (2006) — Мрачный бордово-вишнёвый */
+.album-2006 {
+  border-left-color: #ad1457;
+  background: linear-gradient(145deg, #24141c 0%, #1a1a1a 100%);
+}
+.album-2006 .year, .album-2006 .album-tracks li:hover { color: #f48fb1; }
+.album-2006 .album-random-btn { background-color: #880e4f; color: #fff; border-color: #ad1457; }
+
+/* 9. Тень клоуна (2008) — Цирковой неоново-лимонный и чёрный */
+.album-2008 {
+  border-left-color: #afb42b;
+  background: linear-gradient(145deg, #212214 0%, #1a1a1a 100%);
+}
+.album-2008 .year, .album-2008 .album-tracks li:hover { color: #dce775; }
+.album-2008 .album-random-btn { background-color: #827717; color: #fff; border-color: #afb42b; }
+
+/* 10. Театръ демона (2010) — Театральный бронзово-коричневый */
+.album-2010 {
+  border-left-color: #8d6e63;
+  background: linear-gradient(145deg, #221c1a 0%, #1a1a1a 100%);
+}
+.album-2010 .year, .album-2010 .album-tracks li:hover { color: #d7ccc8; }
+.album-2010 .album-random-btn { background-color: #4e342e; color: #fff; border-color: #8d6e63; }
+
+/* 11. TODD. Акт 1 (2011) — Кроваво-алый */
+.album-2011 {
+  border-left-color: #c62828;
+  background: linear-gradient(145deg, #291212 0%, #171717 100%);
+}
+.album-2011 .year, .album-2011 .album-tracks li:hover { color: #ef5350; }
+.album-2011 .album-random-btn { background-color: #8e0000; color: #fff; border-color: #c62828; }
+
+/* 12. TODD. Акт 2 (2012) — Холодный серебристо-графитовый */
+.album-2012 {
+  border-left-color: #78909c;
+  background: linear-gradient(145deg, #1b2024 0%, #171717 100%);
+}
+.album-2012 .year, .album-2012 .album-tracks li:hover { color: #b0bec5; }
+.album-2012 .album-random-btn { background-color: #37474f; color: #fff; border-color: #78909c; }
+/* Контейнер кнопок в левой колонке альбома (под обложкой) */
+.album-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 10px;
+}
+
+.album-actions .album-random-btn {
+  margin-top: 0;
+}
+
+/* Кнопка «▶ Слушать по порядку» */
+.album-order-btn {
+  display: block;
   width: 100%;
   box-sizing: border-box;
-  background-color: #262626;
-  color: #ff8a80;
+  background-color: #161616;
+  color: #e0e0e0;
   border: 1px solid #444;
   padding: 8px 10px;
   border-radius: 5px;
   font-size: 0.85em;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.album-random-btn:hover {
-  background-color: #b71c1c;
+.album-order-btn:hover {
+  background-color: #2e7d32;
   color: #ffffff;
-  border-color: #b71c1c;
+  border-color: #2e7d32;
 }
 
-/* Кнопки Предыдущая / Следующая в плеере */
-.nav-track-btn {
-  background: none;
-  border: 1px solid #444;
+/* Кнопка «⚙️ Настроить рандомайзер» сверху */
+.settings-btn {
+  background-color: #1e1e1e;
   color: #e0e0e0;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  border: 1px solid #444;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-size: 0.95em;
+  font-weight: bold;
   cursor: pointer;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.nav-track-btn:hover {
+.settings-btn:hover {
   border-color: #ff5252;
   color: #ff5252;
 }
 
-.modal-subtitle {
-  color: #9e9e9e;
-  font-size: 0.9em;
-  margin: -10px 0 14px 0;
+/* Окно настроек рандомайзера */
+.filter-list {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
+
+.filter-album-card {
+  background-color: #18181c;
+  border: 1px solid #2e2e34;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.filter-album-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.filter-album-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.filter-album-left input,
+.filter-song-item input {
+  accent-color: #ff5252;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.expand-btn {
+  background: none;
+  border: 1px solid #444;
+  color: #bdbdbd;
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.expand-btn:hover {
+  border-color: #ff5252;
+  color: #ff5252;
+}
+
+/* Раскрывающийся список песен внутри настроек */
+.filter-songs-body {
+  display: none;
+  padding: 10px 14px 12px 36px;
+  border-top: 1px solid #2a2a30;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-songs-body.open {
+  display: flex;
+}
+
+.filter-song-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92em;
+  color: #cccccc;
+  cursor: pointer;
+}
+
+.filter-song-item:hover {
+  color: #ffffff;
+}
+
+.filter-actions-top {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mini-action-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #3a3a40;
+  color: #cccccc;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.mini-action-btn:hover {
+  border-color: #ff5252;
+  color: #ffffff;
+}
+/* Красивый тёмно-красный фон для главных кнопок рандомайзера */
+.random-btn {
+  background: linear-gradient(135deg, #c62828 0%, #8e0000 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #ff5252 !important;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 12px rgba(183, 28, 28, 0.4);
+}
+
+.random-btn:hover {
+  background: linear-gradient(135deg, #ff5252 0%, #b71c1c 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 82, 82, 0.6);
+}
+/* Строка поиска треков */
+.search-bar-box {
+  max-width: 600px;
+  margin: 0 auto 28px auto;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border: 1px solid #3a3a40;
+  border-radius: 8px;
+  padding: 13px 42px 13px 16px;
+  font-size: 1em;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: #ff5252;
+  box-shadow: 0 0 12px rgba(255, 82, 82, 0.25);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+}
+
+.search-clear-btn:hover {
+  color: #ff5252;
+}
+
+.no-results-msg {
+  display: none;
+  text-align: center;
+  color: #9e9e9e;
+  background-color: #1e1e1e;
+  padding: 25px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  border: 1px dashed #333;
+}
+
