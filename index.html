@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мир Страшных Сказок — Дискографии</title>
+<link rel="stylesheet" href="style.css">
+
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -176,7 +178,7 @@
   </main>
 
   <footer>
-    <p>Панки, хой! Сайт создан на чистом HTML и CSS.</p>
+    <p>Панки, хой!</p>
   </footer>
   <a href="guitar.html" class="guitar-guide-btn" title="Шпаргалка по акустической гитаре">
     🎸 Гайд по гитаре
@@ -205,6 +207,532 @@
       transform: translateY(-2px);
     }
   </style>
+  <!-- Атмосферный фон с луной, лесом и искрами -->
+  <div id="mainEmbersBg" class="embers-bg"></div>
 
+  <!-- Подключаем базу песен КиШа -->
+  <script src="songs-kish.js"></script>
+  <script>
+    // 1. Запускаем парящие искры на главной странице
+    const bg = document.getElementById('mainEmbersBg');
+    if (bg) {
+      for (let i = 0; i < 25; i++) {
+        const ember = document.createElement('div');
+        ember.className = 'ember-dot';
+        const size = (Math.random() * 3.5 + 2).toFixed(1);
+        ember.style.width = `${size}px`;
+        ember.style.height = `${size}px`;
+        ember.style.left = `${Math.random() * 100}%`;
+        ember.style.animationDuration = `${(Math.random() * 8 + 7).toFixed(1)}s`;
+        ember.style.animationDelay = `${(Math.random() * 10).toFixed(1)}s`;
+        bg.appendChild(ember);
+      }
+    }
+
+    // 2. Главный музыкальный блок-витрина с настройками рандома и плеером
+    const mainHeader = document.querySelector('header');
+    if (mainHeader && typeof songsData !== 'undefined') {
+      const readyTitles = Object.keys(songsData).filter(
+        k => songsData[k].lyrics && !songsData[k].lyrics.startsWith('Вставьте текст')
+      );
+
+      mainHeader.insertAdjacentHTML('afterend', `
+        <div class="main-showcase-box">
+          <div class="showcase-top">
+            <div class="showcase-title-group">
+              <div id="showcaseDisc" class="showcase-disc-icon"></div>
+              <div>
+                <h3>Музыкальная витрина архива</h3>
+                <p id="mainNowPlayingText">Готовых треков в базе: <strong>${readyTitles.length}</strong> • Выберите настройки или запустите случайный трек</p>
+              </div>
+            </div>
+
+            <div class="showcase-actions">
+              <button id="mainQuickPlayBtn" class="random-btn">🎲 Случайная песня</button>
+              <button id="mainFilterBtn" class="settings-btn">⚙️ Настроить рандом</button>
+            </div>
+          </div>
+
+          <div id="showcasePlayerBar" class="showcase-player-bar">
+            <button id="mainPrevBtn" class="nav-track-btn" title="Предыдущая">⏮</button>
+            <button id="mainPlayPauseBtn" class="play-btn" style="width:40px; height:40px; font-size:15px;">▶</button>
+            <button id="mainNextBtn" class="nav-track-btn" title="Следующая">⏭</button>
+            <span id="mainCurrTime" class="time-label">0:00</span>
+            <input type="range" id="mainSeekSlider" class="slider" min="0" max="100" value="0" step="0.1">
+            <span id="mainDurTime" class="time-label">0:00</span>
+          </div>
+        </div>
+
+        <!-- Окно настроек рандома на главной -->
+        <div id="mainFilterModal" class="modal-overlay">
+          <div class="modal-window">
+            <button class="modal-close" id="closeMainFilter">&times;</button>
+            <h2 class="modal-title" style="margin-bottom:6px;">Настройки рандома</h2>
+            <div class="modal-subtitle" style="margin-bottom:12px;">Отметьте треки, которые будут попадаться в случайном выборе на главной</div>
+            <div class="filter-actions-top">
+              <button id="mainSelectAllBtn" class="mini-action-btn">Выбрать все</button>
+              <button id="mainDeselectAllBtn" class="mini-action-btn">Снять все</button>
+            </div>
+            <div id="mainFilterList" class="filter-list"></div>
+            <button id="mainApplyFilterBtn" class="random-btn" style="width:100%;">🎲 Запустить с этими настройками</button>
+          </div>
+        </div>
+
+        <audio id="mainQuickAudio"></audio>
+      `);
+
+      const qAudio = document.getElementById('mainQuickAudio');
+      const qText = document.getElementById('mainNowPlayingText');
+      const playerBar = document.getElementById('showcasePlayerBar');
+      const playPauseBtn = document.getElementById('mainPlayPauseBtn');
+      const seekSlider = document.getElementById('mainSeekSlider');
+      const currTimeEl = document.getElementById('mainCurrTime');
+      const durTimeEl = document.getElementById('mainDurTime');
+      const discIcon = document.getElementById('showcaseDisc');
+
+      const filterModal = document.getElementById('mainFilterModal');
+      const filterList = document.getElementById('mainFilterList');
+
+      // Заполняем окно настроек готовыми песнями
+      readyTitles.forEach(title => {
+        const label = document.createElement('label');
+        label.className = 'filter-song-item';
+        label.style.padding = '6px 10px';
+        label.style.background = '#18181c';
+        label.style.borderRadius = '6px';
+        label.innerHTML = `<input type="checkbox" checked value="${title.replace(/"/g, '&quot;')}"> <span>Король и Шут — ${title}</span>`;
+        filterList.appendChild(label);
+      });
+
+      let history = [];
+      let histIdx = -1;
+      let isDragging = false;
+
+      function fmt(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function fillSlider(sl) {
+        const val = ((sl.value - sl.min) / (sl.max - sl.min)) * 100 || 0;
+        sl.style.background = `linear-gradient(to right, #ff5252 ${val}%, #333333 ${val}%)`;
+      }
+
+      // Сохраняем состояние трека для непрерывности при переходе на страницу группы
+      function savePlayerState(title) {
+        localStorage.setItem('active_music_state', JSON.stringify({
+          band: 'Король и Шут',
+          title: title,
+          time: qAudio.currentTime || 0,
+          isPlaying: !qAudio.paused
+        }));
+      }
+
+      function playTrackByTitle(title, startTime = 0, autoPlay = true) {
+        const song = songsData[title];
+        if (!song) return;
+        qAudio.src = song.audio;
+        qAudio.currentTime = startTime;
+        playerBar.classList.add('active');
+        qText.innerHTML = `Сейчас играет: <strong style="color:#ff8a80;">Король и Шут — ${title}</strong>`;
+        qAudio.dataset.currentTitle = title;
+        savePlayerState(title);
+        if (autoPlay) {
+          qAudio.play().catch(() => { playPauseBtn.textContent = '▶'; });
+        }
+      }
+
+      function playRandomFromSelected() {
+        const checked = Array.from(filterList.querySelectorAll('input:checked')).map(cb => cb.value);
+        if (checked.length === 0) {
+          alert('Выберите хотя бы одну песню в настройках рандома!');
+          return;
+        }
+        const rndTitle = checked[Math.floor(Math.random() * checked.length)];
+        history = history.slice(0, histIdx + 1);
+        history.push(rndTitle);
+        histIdx = history.length - 1;
+        playTrackByTitle(rndTitle);
+      }
+
+      document.getElementById('mainQuickPlayBtn').addEventListener('click', playRandomFromSelected);
+      document.getElementById('mainNextBtn').addEventListener('click', playRandomFromSelected);
+      document.getElementById('mainPrevBtn').addEventListener('click', () => {
+        if (histIdx > 0) {
+          histIdx--;
+          playTrackByTitle(history[histIdx]);
+        }
+      });
+
+      playPauseBtn.addEventListener('click', () => qAudio.paused ? qAudio.play() : qAudio.pause());
+      qAudio.addEventListener('ended', playRandomFromSelected);
+
+      qAudio.addEventListener('play', () => {
+        playPauseBtn.textContent = '⏸';
+        discIcon.classList.add('spinning');
+        savePlayerState(qAudio.dataset.currentTitle);
+      });
+      qAudio.addEventListener('pause', () => {
+        playPauseBtn.textContent = '▶';
+        discIcon.classList.remove('spinning');
+        savePlayerState(qAudio.dataset.currentTitle);
+      });
+
+      qAudio.addEventListener('timeupdate', () => {
+        if (qAudio.duration && !isDragging) {
+          seekSlider.max = qAudio.duration;
+          seekSlider.value = qAudio.currentTime;
+          fillSlider(seekSlider);
+          currTimeEl.textContent = fmt(qAudio.currentTime);
+          durTimeEl.textContent = fmt(qAudio.duration);
+          savePlayerState(qAudio.dataset.currentTitle);
+        }
+      });
+
+      seekSlider.addEventListener('input', () => {
+        isDragging = true;
+        fillSlider(seekSlider);
+        currTimeEl.textContent = fmt(seekSlider.value);
+      });
+      seekSlider.addEventListener('change', () => {
+        qAudio.currentTime = seekSlider.value;
+        isDragging = false;
+        savePlayerState(qAudio.dataset.currentTitle);
+      });
+
+      // Управление окном настроек
+      document.getElementById('mainFilterBtn').addEventListener('click', () => filterModal.style.display = 'flex');
+      document.getElementById('closeMainFilter').addEventListener('click', () => filterModal.style.display = 'none');
+      filterModal.addEventListener('click', e => { if (e.target === filterModal) filterModal.style.display = 'none'; });
+      document.getElementById('mainSelectAllBtn').addEventListener('click', () => filterList.querySelectorAll('input').forEach(c => c.checked = true));
+      document.getElementById('mainDeselectAllBtn').addEventListener('click', () => filterList.querySelectorAll('input').forEach(c => c.checked = false));
+      document.getElementById('mainApplyFilterBtn').addEventListener('click', () => {
+        filterModal.style.display = 'none';
+        playRandomFromSelected();
+      });
+
+      // Восстанавливаем трек, если вернулись со страницы группы
+      const saved = JSON.parse(localStorage.getItem('active_music_state') || 'null');
+      if (saved && saved.title && songsData[saved.title]) {
+        history.push(saved.title);
+        histIdx = 0;
+        playTrackByTitle(saved.title, saved.time || 0, saved.isPlaying);
+      }
+    }
+  </script>
+  <style>
+    /* Бесшовное окно для открытия разделов без прерывания музыки */
+    #pageViewerFrame {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 800; /* Выше главной страницы, но НИЖЕ фонового мини-плеера */
+      background-color: #0b0b0e;
+    }
+    /* Поднимаем нижний мини-плеер поверх открытых разделов */
+    #mainMiniPlayer {
+      z-index: 9999 !important;
+    }
+  </style>
+  <!-- Скрытый фрейм, в котором открываются страницы групп без остановки музыки -->
+  <iframe id="pageViewerFrame" name="pageViewerFrame"></iframe>
+
+  <script>
+    const viewerFrame = document.getElementById('pageViewerFrame');
+
+    // Перехватываем клики по ссылкам на главной странице (Король и Шут, Гайд по гитаре)
+         const viewerFrame = document.getElementById('pageViewerFrame');
+      const guideBtn = document.querySelector('.guitar-guide-btn');
+
+      document.querySelectorAll('a[href="kish.html"], a[href="guitar.html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          viewerFrame.src = link.getAttribute('href');
+          viewerFrame.style.display = 'block';
+          document.body.style.overflow = 'hidden';
+          if (guideBtn) guideBtn.style.display = 'none'; // Прячем кнопку гайда при открытии раздела
+        });
+      });
+
+
+    // Когда внутри фрейма нажимают «← На главную страницу», просто закрываем фрейм
+    viewerFrame.addEventListener('load', () => {
+      try {
+        const innerDoc = viewerFrame.contentDocument || viewerFrame.contentWindow.document;
+                  innerDoc.querySelectorAll('a[href="index.html"]').forEach(backLink => {
+            backLink.addEventListener('click', (e) => {
+              e.preventDefault();
+              viewerFrame.style.display = 'none';
+              viewerFrame.src = 'about:blank';
+              document.body.style.overflow = '';
+              if (guideBtn) guideBtn.style.display = ''; // Возвращаем кнопку гайда на главной
+            });
+          });
+
+      } catch (err) {}
+    });
+  </script>
+  <!-- Атмосферный фон с луной, лесом и искрами -->
+  <div id="mainEmbersBg" class="embers-bg"></div>
+
+  <!-- Бесшовное окно для открытия разделов без прерывания музыки -->
+  <iframe id="pageViewerFrame" name="pageViewerFrame"></iframe>
+
+  <!-- Нижний закреплённый мини-плеер (виден даже при открытии страниц групп!) -->
+  <div id="globalMiniPlayer" class="mini-player" style="z-index: 9999;">
+    <div class="mini-info" style="cursor: default;">
+      <img id="globalMiniCover" class="mini-cover" src="images/band-kish.jpg" alt="">
+      <div class="mini-text">
+        <div id="globalMiniTitle" class="mini-title">Название песни</div>
+        <div class="mini-hint">Король и Шут • Фоновый режим</div>
+      </div>
+    </div>
+
+    <div class="mini-controls">
+      <button id="gPrevBtn" class="nav-track-btn" title="Предыдущая">⏮</button>
+      <button id="gPlayBtn" class="mini-play-btn" title="Пауза / Играть">▶</button>
+      <button id="gNextBtn" class="nav-track-btn" title="Следующая">⏭</button>
+      <span id="gCurrTime" class="time-label mini-time">0:00</span>
+      <input type="range" id="gSeekSlider" class="slider" min="0" max="100" value="0" step="0.1">
+      <span id="gDurTime" class="time-label mini-time">0:00</span>
+    </div>
+
+    <button id="gStopBtn" class="mini-stop-btn" title="Выключить музыку">✕</button>
+  </div>
+
+  <style>
+    #pageViewerFrame {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 800;
+      background-color: #0b0b0e;
+    }
+  </style>
+
+  <script src="songs-kish.js"></script>
+  <script>
+    // 1. Запускаем парящие искры на главной странице
+    const bg = document.getElementById('mainEmbersBg');
+    if (bg) {
+      for (let i = 0; i < 25; i++) {
+        const ember = document.createElement('div');
+        ember.className = 'ember-dot';
+        const size = (Math.random() * 3.5 + 2).toFixed(1);
+        ember.style.width = `${size}px`;
+        ember.style.height = `${size}px`;
+        ember.style.left = `${Math.random() * 100}%`;
+        ember.style.animationDuration = `${(Math.random() * 8 + 7).toFixed(1)}s`;
+        ember.style.animationDelay = `${(Math.random() * 10).toFixed(1)}s`;
+        bg.appendChild(ember);
+      }
+    }
+
+    // 2. Музыкальная витрина с настройками рандома
+    const mainHeader = document.querySelector('header');
+    if (mainHeader && typeof songsData !== 'undefined') {
+      const readyTitles = Object.keys(songsData).filter(
+        k => songsData[k].lyrics && !songsData[k].lyrics.startsWith('Вставьте текст')
+      );
+
+      mainHeader.insertAdjacentHTML('afterend', `
+        <div class="main-showcase-box">
+          <div class="showcase-top">
+            <div class="showcase-title-group">
+              <div id="showcaseDisc" class="showcase-disc-icon"></div>
+              <div>
+                <h3>Музыкальная витрина архива</h3>
+                <p id="mainNowPlayingText">Готовых треков в базе: <strong>${readyTitles.length}</strong> • Запустите случайную песню или настройте фильтр</p>
+              </div>
+            </div>
+            <div class="showcase-actions">
+              <button id="mainQuickPlayBtn" class="random-btn">🎲 Случайная песня</button>
+              <button id="mainFilterBtn" class="settings-btn">⚙️ Настроить рандом</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mainFilterModal" class="modal-overlay" style="z-index: 9500;">
+          <div class="modal-window">
+            <button class="modal-close" id="closeMainFilter">&times;</button>
+            <h2 class="modal-title" style="margin-bottom:6px;">Настройки рандома</h2>
+            <div class="modal-subtitle" style="margin-bottom:12px;">Отметьте треки для случайного воспроизведения</div>
+            <div class="filter-actions-top">
+              <button id="mainSelectAllBtn" class="mini-action-btn">Выбрать все</button>
+              <button id="mainDeselectAllBtn" class="mini-action-btn">Снять все</button>
+            </div>
+            <div id="mainFilterList" class="filter-list"></div>
+            <button id="mainApplyFilterBtn" class="random-btn" style="width:100%;">🎲 Запустить с этими настройками</button>
+          </div>
+        </div>
+
+        <audio id="mainQuickAudio"></audio>
+      `);
+
+      const qAudio = document.getElementById('mainQuickAudio');
+      const qText = document.getElementById('mainNowPlayingText');
+      const discIcon = document.getElementById('showcaseDisc');
+      const gPlayer = document.getElementById('globalMiniPlayer');
+      const gTitle = document.getElementById('globalMiniTitle');
+      const gPlayBtn = document.getElementById('gPlayBtn');
+      const gSeek = document.getElementById('gSeekSlider');
+      const gCurr = document.getElementById('gCurrTime');
+      const gDur = document.getElementById('gDurTime');
+
+      const filterModal = document.getElementById('mainFilterModal');
+      const filterList = document.getElementById('mainFilterList');
+
+      readyTitles.forEach(title => {
+        const label = document.createElement('label');
+        label.className = 'filter-song-item';
+        label.style.padding = '6px 10px';
+        label.style.background = '#18181c';
+        label.style.borderRadius = '6px';
+        label.innerHTML = `<input type="checkbox" checked value="${title.replace(/"/g, '&quot;')}"> <span>Король и Шут — ${title}</span>`;
+        filterList.appendChild(label);
+      });
+
+      let history = [];
+      let histIdx = -1;
+      let isDragging = false;
+
+      function fmt(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function fillSlider(sl) {
+        const val = ((sl.value - sl.min) / (sl.max - sl.min)) * 100 || 0;
+        sl.style.background = `linear-gradient(to right, #ff5252 ${val}%, #333333 ${val}%)`;
+      }
+
+      function playTrackByTitle(title) {
+        const song = songsData[title];
+        if (!song) return;
+        qAudio.src = song.audio;
+        gTitle.textContent = title;
+        gPlayer.style.display = 'flex';
+        qText.innerHTML = `Сейчас играет: <strong style="color:#ff8a80;">Король и Шут — ${title}</strong>`;
+        qAudio.play();
+      }
+
+      function playRandomFromSelected() {
+        const checked = Array.from(filterList.querySelectorAll('input:checked')).map(cb => cb.value);
+        if (checked.length === 0) {
+          alert('Выберите хотя бы одну песню в настройках рандома!');
+          return;
+        }
+        const rndTitle = checked[Math.floor(Math.random() * checked.length)];
+        history = history.slice(0, histIdx + 1);
+        history.push(rndTitle);
+        histIdx = history.length - 1;
+        playTrackByTitle(rndTitle);
+      }
+
+      document.getElementById('mainQuickPlayBtn').addEventListener('click', playRandomFromSelected);
+      document.getElementById('gNextBtn').addEventListener('click', playRandomFromSelected);
+      document.getElementById('gPrevBtn').addEventListener('click', () => {
+        if (histIdx > 0) {
+          histIdx--;
+          playTrackByTitle(history[histIdx]);
+        }
+      });
+
+      gPlayBtn.addEventListener('click', () => qAudio.paused ? qAudio.play() : qAudio.pause());
+      document.getElementById('gStopBtn').addEventListener('click', () => {
+        qAudio.pause();
+        qAudio.currentTime = 0;
+        gPlayer.style.display = 'none';
+      });
+      qAudio.addEventListener('ended', playRandomFromSelected);
+
+      qAudio.addEventListener('play', () => {
+        gPlayBtn.textContent = '⏸';
+        discIcon.classList.add('spinning');
+      });
+      qAudio.addEventListener('pause', () => {
+        gPlayBtn.textContent = '▶';
+        discIcon.classList.remove('spinning');
+      });
+
+      qAudio.addEventListener('timeupdate', () => {
+        if (qAudio.duration && !isDragging) {
+          gSeek.max = qAudio.duration;
+          gSeek.value = qAudio.currentTime;
+          fillSlider(gSeek);
+          gCurr.textContent = fmt(qAudio.currentTime);
+          gDur.textContent = fmt(qAudio.duration);
+        }
+      });
+
+      gSeek.addEventListener('input', () => {
+        isDragging = true;
+        fillSlider(gSeek);
+        gCurr.textContent = fmt(gSeek.value);
+      });
+      gSeek.addEventListener('change', () => {
+        qAudio.currentTime = gSeek.value;
+        isDragging = false;
+      });
+
+      document.getElementById('mainFilterBtn').addEventListener('click', () => filterModal.style.display = 'flex');
+      document.getElementById('closeMainFilter').addEventListener('click', () => filterModal.style.display = 'none');
+      filterModal.addEventListener('click', e => { if (e.target === filterModal) filterModal.style.display = 'none'; });
+      document.getElementById('mainSelectAllBtn').addEventListener('click', () => filterList.querySelectorAll('input').forEach(c => c.checked = true));
+      document.getElementById('mainDeselectAllBtn').addEventListener('click', () => filterList.querySelectorAll('input').forEach(c => c.checked = false));
+      document.getElementById('mainApplyFilterBtn').addEventListener('click', () => {
+        filterModal.style.display = 'none';
+        playRandomFromSelected();
+      });
+
+      // 3. Бесшовное открытие страниц без прерывания музыки ни на секунду!
+      const viewerFrame = document.getElementById('pageViewerFrame');
+      document.querySelectorAll('a[href="kish.html"], a[href="guitar.html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          viewerFrame.src = link.getAttribute('href');
+          viewerFrame.style.display = 'block';
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      viewerFrame.addEventListener('load', () => {
+        try {
+          const innerDoc = viewerFrame.contentDocument || viewerFrame.contentWindow.document;
+
+          // Если внутри открытой страницы включили песню — ставим главный плеер на паузу, чтобы не играли две сразу
+          const innerAudio = innerDoc.getElementById('modalAudio');
+          if (innerAudio) {
+            innerAudio.addEventListener('play', () => {
+              qAudio.pause();
+              gPlayer.style.display = 'none';
+            });
+          }
+
+          // Перехват кнопки «← На главную страницу» для плавного возврата
+          innerDoc.querySelectorAll('a[href="index.html"]').forEach(backLink => {
+            backLink.addEventListener('click', (e) => {
+              e.preventDefault();
+              viewerFrame.style.display = 'none';
+              viewerFrame.src = 'about:blank';
+              document.body.style.overflow = '';
+            });
+          });
+        } catch (err) {}
+      });
+    }
+  </script>
 </body>
 </html>

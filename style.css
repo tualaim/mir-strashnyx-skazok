@@ -1198,3 +1198,96 @@ h1 {
     opacity: 0;
   }
 }
+/* ==========================================
+   ГЛАВНЫЙ МУЗЫКАЛЬНЫЙ БЛОК-ВИТРИНА НА INDEX.HTML
+   ========================================== */
+.main-showcase-box {
+  background: linear-gradient(135deg, #261417 0%, #17171c 55%, #1d141a 100%);
+  border: 1px solid rgba(255, 82, 82, 0.35);
+  border-left: 5px solid #ff5252;
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin: 0 auto 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(183, 28, 28, 0.12);
+  position: relative;
+  z-index: 2;
+}
+
+.showcase-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.showcase-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.showcase-disc-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5252 0%, #b71c1c 25%, #111 27%, #222 65%, #111 67%);
+  border: 2px solid #444;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.showcase-disc-icon.spinning {
+  animation: spinDisc 4s linear infinite;
+}
+
+@keyframes spinDisc {
+  100% { transform: rotate(360deg); }
+}
+
+.showcase-title-group h3 {
+  margin: 0 0 4px 0;
+  color: #ffffff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3em;
+}
+
+.showcase-title-group p {
+  margin: 0;
+  color: #bdbdbd;
+  font-size: 0.9em;
+}
+
+.showcase-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Компактный встроенный плеер прямо внутри главного блока */
+.showcase-player-bar {
+  display: none;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px 16px;
+  align-items: center;
+  gap: 14px;
+}
+
+.showcase-player-bar.active {
+  display: flex;
+}
+
+#mainSeekSlider {
+  flex: 1;
+}
+
+@media (max-width: 650px) {
+  .showcase-top { flex-direction: column; align-items: stretch; }
+  .showcase-actions button { flex: 1; }
+}

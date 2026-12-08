@@ -1026,6 +1026,33 @@ document.addEventListener('DOMContentLoaded', () => {
     ember.style.animationDelay = `${(Math.random() * 10).toFixed(1)}s`;
     embersContainer.appendChild(ember);
   }
+  // 12. Синхронизация плеера при переходе между страницами сайта
+  audio.addEventListener('timeupdate', () => {
+    if (audio.src && !audio.paused && modalTitle.textContent) {
+      localStorage.setItem('active_music_state', JSON.stringify({
+        band: pageBandName,
+        title: modalTitle.textContent.trim(),
+        time: audio.currentTime,
+        isPlaying: true
+      }));
+    }
+  });
+
+  document.getElementById('miniStopBtn').addEventListener('click', () => {
+    localStorage.removeItem('active_music_state');
+  });
+
+  const savedTrackState = JSON.parse(localStorage.getItem('active_music_state') || 'null');
+  if (savedTrackState && savedTrackState.title && savedTrackState.isPlaying) {
+    basePlaylist = buildPlaylist(null, false, false);
+    const foundIdx = basePlaylist.findIndex(t => t.title === savedTrackState.title);
+    if (foundIdx !== -1) {
+      playQueue = [...basePlaylist];
+      miniPlayer.style.display = 'flex';
+      openSongFromQueue(foundIdx);
+      audio.currentTime = savedTrackState.time || 0;
+    }
+  }
 
 });
 
