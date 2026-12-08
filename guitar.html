@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гайд по акустической гитаре — Аккорды, бой и песни Короля и Шута</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guide-section {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-left: 4px solid #b71c1c;
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-bottom: 26px;
+    }
+    .guide-section h2 {
+      color: #ff5252;
+      margin-top: 0;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+    }
+    .chords-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .chord-card {
+      background-color: #141414;
+      border: 1px solid #2e2e2e;
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+    .chord-name {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #ff8a80;
+      margin-bottom: 6px;
+    }
+    .chord-tab {
+      font-family: monospace;
+      font-size: 0.9em;
+      line-height: 1.35;
+      color: #cccccc;
+      background: #1a1a1a;
+      padding: 8px;
+      border-radius: 4px;
+      display: inline-block;
+      text-align: left;
+    }
+    .strum-item {
+      background-color: #141414;
+      border: 1px solid #2c2c2c;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .strum-title {
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1.05em;
+      margin-bottom: 4px;
+    }
+    .strum-arrows {
+      font-family: monospace;
+      font-size: 1.2em;
+      color: #69f0ae;
+      letter-spacing: 3px;
+      margin: 6px 0;
+    }
+    .difficulty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .diff-card {
+      background-color: #161616;
+      border-radius: 6px;
+      padding: 16px;
+      border-top: 3px solid #555;
+    }
+    .diff-easy { border-top-color: #4caf50; }
+    .diff-medium { border-top-color: #ff9800; }
+    .diff-hard { border-top-color: #f44336; }
+    .diff-card h3 { margin-top: 0; font-size: 1.1em; }
+    .diff-card ul { padding-left: 18px; margin-bottom: 0; }
+    .diff-card li { margin-bottom: 8px; font-size: 0.95em; }
+    .chord-badge {
+      display: inline-block;
+      background: #2a2a2a;
+      color: #ff8a80;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <nav><a href="index.html" class="back-link">← На главную страницу</a></nav>
+
+  <header>
+    <h1>🎸 Шпаргалка по акустике</h1>
+    <p class="subtitle">Базовые аккорды, виды боя и разбор песен «Короля и Шута»</p>
+  </header>
+
+  <!-- 1. БАЗОВЫЕ АККОРДЫ -->
+  <section class="guide-section">
+    <h2>1. Главные аккорды (открытые позиции)</h2>
+    <p>Цифры показывают лад, на котором зажимается струна (сверху вниз: от 1-й самой тонкой до 6-й самой толстой). <strong>0</strong> — открытая струна, <strong>X</strong> — не играть.</p>
+    <div class="chords-grid">
+      <div class="chord-card">
+        <div class="chord-name">Am (Ля-минор)</div>
+        <pre class="chord-tab">e|-0-
+B|-1-
+G|-2-
+D|-2-
+A|-0-
+E|-X-</pre>
+      </div>
+      <div class="chord-card">
+        <div class="chord-name">C (До-мажор)</div>
+        <pre class="chord-tab">e|-0-
+B|-1-
+G|-0-
+D|-2-
+A|-3-
+E|-X-</pre>
+      </div>
+      <div class="chord-card">
+        <div class="chord-name">Dm (Ре-минор)</div>
+        <pre class="chord-tab">e|-1-
+B|-3-
+G|-2-
+D|-0-
+A|-X-
+E|-X-</pre>
+      </div>
+      <div class="chord-card">
+        <div class="chord-name">Em (Ми-минор)</div>
+        <pre class="chord-tab">e|-0-
+B|-0-
+G|-0-
+D|-2-
+A|-2-
+E|-0-</pre>
+      </div>
+      <div class="chord-card">
+        <div class="chord-name">E (Ми-мажор)</div>
+        <pre class="chord-tab">e|-0-
+B|-0-
+G|-1-
+D|-2-
+A|-2-
+E|-0-</pre>
+      </div>
+      <div class="chord-card">
+        <div class="chord-name">G (Соль-мажор)</div>
+        <pre class="chord-tab">e|-3-
+B|-0-
+G|-0-
+D|-0-
+A|-2-
+E|-3-</pre>
+      </div>
+      <div class="chord-card">
+        <div class="chord-name">D (Ре-мажор)</div>
+        <pre class="chord-tab">e|-2-
+B|-3-
+G|-2-
+D|-0-
+A|-X-
+E|-X-</pre>
+      </div>
+      <div class="chord-card">
+        <div class="chord-name">F (Баррэ 1 лад)</div>
+        <pre class="chord-tab">e|-1-
+B|-1-
+G|-2-
+D|-3-
+A|-3-
+E|-1-</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ВИДЫ БОЯ -->
+  <section class="guide-section">
+    <h2>2. Основные виды боя</h2>
+    <p><strong>↓</strong> — удар вниз, <strong>↑</strong> — удар вверх, <strong>✕</strong> — глушение струн ладонью.</p>
+
+    <div class="strum-item">
+      <div class="strum-title">Бой «Шестёрка» (главный для панк-сказок)</div>
+      <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↑</div>
+      <div>Подходит для большинства песен: «Лесник», «Кукла колдуна», «Прыгну со скалы».</div>
+    </div>
+
+    <div class="strum-item">
+      <div class="strum-title">Бой «Шестёрка с глушением»</div>
+      <div class="strum-arrows">↓  ✕  ↑  ↑  ✕  ↑</div>
+      <div>Даёт ритмичный «кач» и ударный звук, отлично ложится на «Мёртвого анархиста» и «Ром».</div>
+    </div>
+
+    <div class="strum-item">
+      <div class="strum-title">Бой «Четвёрка» (простой)</div>
+      <div class="strum-arrows">↓  ↓  ↑  ↑  (или ↓ ✕ ↑ ✕)</div>
+      <div>Быстрый и простой бой для бодрых песен в высоком темпе («Дурак и молния», «Камнем по голове»).</div>
+    </div>
+
+    <div class="strum-item">
+      <div class="strum-title">Бой «Восьмёрка» (для баллад)</div>
+      <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↓  ↓  ↑</div>
+      <div>Медленный и глубокий бой для лирических песен («Воспоминания о былой любви», «Медведь»).</div>
+    </div>
+  </section>
+
+  <!-- 3. ПЕСНИ ПО СЛОЖНОСТИ -->
+  <section class="guide-section">
+    <h2>3. Песни «Короля и Шута» по уровням сложности</h2>
+    <div class="difficulty-grid">
+      <div class="diff-card diff-easy">
+        <h3 style="color: #69f0ae;">🟢 Простые (без баррэ)</h3>
+        <ul>
+          <li><strong>Лесник</strong> — <span class="chord-badge">Am F C G</span> (можно заменить F на Fmaj7)</li>
+          <li><strong>Прыгну со скалы</strong> — <span class="chord-badge">Em C G D</span></li>
+          <li><strong>Дурак и молния</strong> — <span class="chord-badge">Am C G E</span></li>
+          <li><strong>Ели мясо мужики</strong> — <span class="chord-badge">Am Dm E</span></li>
+        </ul>
+      </div>
+
+      <div class="diff-card diff-medium">
+        <h3 style="color: #ffb74d;">🟡 Средние (с баррэ и сменой темпа)</h3>
+        <ul>
+          <li><strong>Кукла колдуна</strong> — <span class="chord-badge">Am F Dm E</span> + быстрые переходы</li>
+          <li><strong>Мёртвый анархист</strong> — <span class="chord-badge">Am C G E</span> + бой с глушением</li>
+          <li><strong>Проклятый старый дом</strong> — <span class="chord-badge">Em C Am H7</span></li>
+          <li><strong>Камнем по голове</strong> — <span class="chord-badge">Dm B C A</span></li>
+        </ul>
+      </div>
+
+      <div class="diff-card diff-hard">
+        <h3 style="color: #ff5252;">🔴 Тяжёлые (сложный ритм, переборы, соло)</h3>
+        <ul>
+          <li><strong>Воспоминания о былой любви</strong> — классический перебор + баррэ на высоких ладах</li>
+          <li><strong>Танец злобного гения</strong> — смена тональности, много проходящих аккордов</li>
+          <li><strong>Медведь</strong> — сложная динамика от тихого перебора к мощному бою</li>
+          <li><strong>Фокусник</strong> — быстрые сбивки и нестандартные аккорды</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ФИРМЕННЫЕ СВЯЗКИ АККОРДОВ -->
+  <section class="guide-section">
+    <h2>4. Фирменные «кишовские» связки аккордов</h2>
+    <ul>
+      <li><strong>Классическая панк-сказка:</strong> <span class="chord-badge">Am — F — C — G</span> или <span class="chord-badge">Am — Dm — E — Am</span> с резким переходом на аккорд <span class="chord-badge">E</span> в конце строчки («Лесник», «Охотник», «Смельчак и ветер»).</li>
+      <li><strong>Мелодичные баллады:</strong> <span class="chord-badge">Em — C — G — D</span> (бодрый бой шестёркой с акцентом на 2-й и 4-й удар).</li>
+      <li><strong>Мрачные баллады в стиле «Театра демона»:</strong> <span class="chord-badge">Dm — B (Си-бемоль) — C — A7</span>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Панки, хой! <a href="index.html" class="back-link">Вернуться на главную</a></p>
+  </footer>
+
+</body>
+</html>

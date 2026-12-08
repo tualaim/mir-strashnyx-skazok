@@ -178,6 +178,33 @@
   <footer>
     <p>Панки, хой! Сайт создан на чистом HTML и CSS.</p>
   </footer>
+  <a href="guitar.html" class="guitar-guide-btn" title="Шпаргалка по акустической гитаре">
+    🎸 Гайд по гитаре
+  </a>
+
+  <style>
+    .guitar-guide-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #26262b 0%, #161619 100%);
+      color: #ff8a80;
+      border: 1px solid #b71c1c;
+      padding: 10px 16px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9em;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+      z-index: 900;
+      transition: all 0.2s ease;
+    }
+    .guitar-guide-btn:hover {
+      background: #b71c1c;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+  </style>
 
 </body>
 </html>
