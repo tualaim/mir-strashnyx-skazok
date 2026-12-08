@@ -743,4 +743,458 @@ body {
   .mini-time, .mini-hint { display: none; }
   .mini-info { max-width: 140px; }
 }
+/* ==========================================
+   СВИТОК ЦИТАТ И БАЕК О ГРУППЕ
+   ========================================== */
+.quote-scroll-box {
+  background: linear-gradient(145deg, #211c18 0%, #171513 100%);
+  border: 1px solid #4a3b2c;
+  border-left: 4px solid #d4af37;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
 
+.quote-content {
+  flex: 1;
+}
+
+.quote-text {
+  font-style: italic;
+  color: #f3e5ab;
+  font-size: 1em;
+  line-height: 1.5;
+  margin: 0 0 6px 0;
+}
+
+.quote-author {
+  color: #b09b7c;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.next-quote-btn {
+  background-color: #2c241d;
+  color: #f3e5ab;
+  border: 1px solid #6b563e;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.next-quote-btn:hover {
+  background-color: #d4af37;
+  color: #121212;
+  border-color: #d4af37;
+}
+
+/* ==========================================
+   ИЗБРАННОЕ (ЛАЙКИ У ПЕСЕН И КНОПКА СВЕРХУ)
+   ========================================== */
+.fav-play-btn {
+  background-color: #24161a;
+  color: #ff8a80;
+  border: 1px solid #ad1457;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fav-play-btn:hover {
+  background-color: #ad1457;
+  color: #ffffff;
+}
+
+/* Сердечко внутри списка песен */
+.album-tracks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.song-title-text {
+  flex: 1;
+}
+
+.fav-heart-btn {
+  background: none;
+  border: none;
+  font-size: 1.05em;
+  cursor: pointer;
+  padding: 2px 5px;
+  opacity: 0.45;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fav-heart-btn:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.fav-heart-btn.liked {
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(255, 82, 82, 0.6));
+}
+
+/* Кнопка лайка прямо внутри окна плеера */
+.modal-fav-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #444;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.15em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.modal-fav-btn:hover {
+  border-color: #ff5252;
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .quote-scroll-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .next-quote-btn {
+    width: 100%;
+  }
+}
+/* ==========================================
+   ШРИФТ ЗАГОЛОВКОВ, ФОН И КНОПКА «НАВЕРХ»
+   ========================================== */
+@import url('https://googleapis.com');
+
+
+/* Глубокий тёмно-багровый фон всей страницы */
+body {
+  background: radial-gradient(circle at 50% 0%, #2a1010 0%, #121214 45%, #0c0c0e 100%);
+  background-attachment: fixed;
+}
+
+/* Театрально-сказочный шрифт с засечками для заголовков */
+h1, .album-left h2, .modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  text-shadow: 0 4px 18px rgba(255, 82, 82, 0.45);
+}
+
+/* Плавающая кнопка «Наверх» */
+.scroll-top-btn {
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(30, 30, 35, 0.9);
+  color: #ff8a80;
+  border: 1px solid #b71c1c;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 890;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  transition: all 0.2s ease;
+}
+
+.scroll-top-btn:hover {
+  background: #b71c1c;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+/* ==========================================
+   ЭФФЕКТ ВИНИЛОВОЙ ПЛАСТИНКИ И ЖИВЫХ КАРТОЧЕК
+   ========================================== */
+/* ==========================================
+   ЭФФЕКТ ВИНИЛОВОЙ ПЛАСТИНКИ И ЖИВЫХ КАРТОЧЕК
+   ========================================== */
+.album {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  overflow: visible;
+  gap: 68px !important; /* <-- Сюда добавляется эта строчка */
+}
+
+.cover-vinyl-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  overflow: visible !important;
+}
+
+.cover-vinyl-wrap .album-cover {
+  position: relative;
+  z-index: 3;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.85); /* Тень от обложки на пластинку */
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Реалистичная виниловая пластинка с бликами и дорожками */
+.vinyl-disc {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 208px;
+  height: 208px;
+  border-radius: 50%;
+  background: 
+    /* 1. Центральное красное «яблоко» с тёмной окантовкой */
+    radial-gradient(circle, #ff5252 0%, #b71c1c 22%, #0a0a0a 23%, #0a0a0a 26%, transparent 27%),
+    /* 2. Переливающиеся на свету блики винила */
+    conic-gradient(
+      from 35deg,
+      rgba(255, 255, 255, 0.03) 0deg,
+      rgba(255, 255, 255, 0.22) 35deg,
+      rgba(255, 255, 255, 0.03) 75deg,
+      rgba(255, 255, 255, 0.03) 180deg,
+      rgba(255, 255, 255, 0.22) 215deg,
+      rgba(255, 255, 255, 0.03) 255deg,
+      rgba(255, 255, 255, 0.03) 360deg
+    ),
+    /* 3. Мелкие звуковые дорожки */
+    repeating-radial-gradient(
+      circle,
+      #141416 0px,
+      #141416 2px,
+      #252529 3px,
+      #141416 4px
+    );
+  border: 2px solid #3a3a40;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.95);
+  z-index: 2;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Отверстие по центру пластинки */
+.vinyl-disc::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: #141417;
+  border: 2px solid #ff8a80;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* При наведении на альбом пластинка далеко выезжает вправо и эффектно проворачивается */
+/* Пластинка выезжает ровно в свободный зазор, не касаясь текста песен */
+.album:hover .vinyl-disc {
+  transform: translateX(56px) rotate(220deg);
+}
+
+.album:hover .cover-vinyl-wrap .album-cover {
+  transform: translateX(-8px);
+}
+/* Шкала прогресса загруженных треков */
+.progress-archive-box {
+  background-color: #1a1a1e;
+  border: 1px solid #2e2e34;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-bottom: 24px;
+}
+
+.progress-archive-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88em;
+  color: #bdbdbd;
+  margin-bottom: 8px;
+}
+
+.progress-archive-bar {
+  width: 100%;
+  height: 7px;
+  background-color: #2b2b30;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-archive-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b71c1c 0%, #ff5252 100%);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+@media (max-width: 720px) {
+  .vinyl-disc { display: none; }
+  .cover-vinyl-wrap { width: 100%; height: auto; }
+  .album:hover .cover-vinyl-wrap .album-cover { transform: none; }
+}
+/* Навигация по годам альбомов */
+.years-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.year-jump-btn {
+  background-color: #1c1c20;
+  color: #bdbdbd;
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 5px 11px;
+  font-size: 0.85em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.year-jump-btn:hover {
+  background-color: #b71c1c;
+  color: #ffffff;
+  border-color: #ff5252;
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   ОКНО СПИСКА «МОИ ЛЮБИМЫЕ»
+   ========================================== */
+.fav-list-container {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fav-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #18181c;
+  border: 1px solid #2e2e34;
+  border-left: 3px solid #ad1457;
+  border-radius: 6px;
+  padding: 10px 14px;
+  gap: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fav-item-row:hover {
+  background-color: #23191e;
+  border-color: #ff5252;
+}
+
+.fav-item-info {
+  flex: 1;
+  cursor: pointer;
+}
+
+.fav-item-title {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.fav-item-album {
+  color: #9e9e9e;
+  font-size: 0.82em;
+  margin-top: 2px;
+}
+
+.fav-remove-btn {
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 1.1em;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.fav-remove-btn:hover {
+  color: #ff5252;
+  background: rgba(255, 82, 82, 0.12);
+}
+
+.fav-modal-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.fav-modal-buttons button {
+  flex: 1;
+}
+/* ==========================================
+   АТМОСФЕРНЫЙ ЗАДНИЙ ФОН С ИСКРАМИ ОТ КОСТРА
+   ========================================== */
+.embers-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Чтобы искры не мешали нажимать на кнопки и песни */
+  z-index: -1;          /* Строго позади всего содержимого сайта */
+  overflow: hidden;
+  background: 
+    radial-gradient(ellipse at 50% 100%, rgba(183, 28, 28, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 0%, rgba(136, 14, 79, 0.14) 0%, transparent 50%);
+}
+
+.ember-dot {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffab40 0%, #ff5252 60%, transparent 100%);
+  box-shadow: 0 0 8px #ff5252, 0 0 14px #ff8a80;
+  opacity: 0;
+  animation: floatEmber linear infinite;
+}
+
+@keyframes floatEmber {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(25px) scale(0.8);
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(-20px) scale(0.3);
+    opacity: 0;
+  }
+}
