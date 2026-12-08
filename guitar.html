@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Гайд по акустической гитаре — Аккорды, бой и песни Короля и Шута</title>
+  <title>Гайд по акустической гитаре — Аккорды, табы, бой и песни</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .guide-section {
@@ -20,42 +20,99 @@
       border-bottom: 1px solid #333;
       padding-bottom: 8px;
     }
+    .legend-bar {
+      background: #141417;
+      border: 1px solid #2e2e34;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.9em;
+      color: #bdbdbd;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .legend-bar strong { color: #ff8a80; }
+
+    /* Сетка графических аккордов */
     .chords-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 16px;
       margin-top: 15px;
     }
     .chord-card {
-      background-color: #141414;
-      border: 1px solid #2e2e2e;
-      border-radius: 6px;
-      padding: 12px;
+      background-color: #141417;
+      border: 1px solid #2e2e34;
+      border-radius: 8px;
+      padding: 12px 8px;
       text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .chord-card:hover {
+      transform: translateY(-3px);
+      border-color: #ff5252;
     }
     .chord-name {
-      font-size: 1.3em;
+      font-size: 1.35em;
       font-weight: bold;
-      color: #ff8a80;
-      margin-bottom: 6px;
+      color: #ffffff;
+      margin-bottom: 2px;
     }
-    .chord-tab {
-      font-family: monospace;
+    .chord-desc {
+      font-size: 0.78em;
+      color: #9e9e9e;
+      margin-bottom: 8px;
+    }
+
+    /* Блок объяснения табулатур */
+    .tab-example-box {
+      background-color: #121215;
+      border: 1px solid #2e2e34;
+      border-left: 3px solid #69f0ae;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .tab-code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.05em;
+      line-height: 1.45;
+      color: #69f0ae;
+      margin: 0;
+    }
+    .tab-symbols-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tab-symbol-item {
+      background: #141417;
+      border: 1px solid #2a2a30;
+      padding: 8px 12px;
+      border-radius: 6px;
       font-size: 0.9em;
-      line-height: 1.35;
-      color: #cccccc;
-      background: #1a1a1a;
-      padding: 8px;
-      border-radius: 4px;
-      display: inline-block;
-      text-align: left;
+    }
+    .tab-symbol-item code {
+      color: #ff8a80;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+
+    /* Карточки боя */
+    .strum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
     }
     .strum-item {
-      background-color: #141414;
-      border: 1px solid #2c2c2c;
-      border-radius: 6px;
+      background-color: #141417;
+      border: 1px solid #2c2c32;
+      border-radius: 8px;
       padding: 14px 18px;
-      margin-bottom: 12px;
     }
     .strum-title {
       color: #ffffff;
@@ -65,11 +122,22 @@
     }
     .strum-arrows {
       font-family: monospace;
-      font-size: 1.2em;
+      font-size: 1.25em;
       color: #69f0ae;
       letter-spacing: 3px;
-      margin: 6px 0;
+      margin: 8px 0;
+      background: #1b1b20;
+      padding: 6px 10px;
+      border-radius: 5px;
+      display: inline-block;
     }
+    .strum-desc {
+      font-size: 0.9em;
+      color: #cccccc;
+      line-height: 1.45;
+    }
+
+    /* Уровни сложности песен */
     .difficulty-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -104,127 +172,123 @@
 
   <header>
     <h1>🎸 Шпаргалка по акустике</h1>
-    <p class="subtitle">Базовые аккорды, виды боя и разбор песен «Короля и Шута»</p>
+    <p class="subtitle">Аккорды, чтение табулатур, виды боя и песни «Короля и Шута»</p>
   </header>
 
-  <!-- 1. БАЗОВЫЕ АККОРДЫ -->
+  <!-- 1. ВСЕ БАЗОВЫЕ АККОРДЫ -->
   <section class="guide-section">
-    <h2>1. Главные аккорды (открытые позиции)</h2>
-    <p>Цифры показывают лад, на котором зажимается струна (сверху вниз: от 1-й самой тонкой до 6-й самой толстой). <strong>0</strong> — открытая струна, <strong>X</strong> — не играть.</p>
-    <div class="chords-grid">
-      <div class="chord-card">
-        <div class="chord-name">Am (Ля-минор)</div>
-        <pre class="chord-tab">e|-0-
-B|-1-
-G|-2-
-D|-2-
-A|-0-
-E|-X-</pre>
+    <h2>1. Все базовые аккорды (схемы грифа)</h2>
+    <div class="legend-bar">
+      <span><strong>Слева направо:</strong> от 6-й (самой толстой) до 1-й (самой тонкой) струны</span>
+      <span><strong>○</strong> — играть открытую струну</span>
+      <span><strong>✕</strong> — не задевать струну</span>
+      <span><strong>Цифры 1–4</strong> — пальцы левой руки (1 — указательный, 2 — средний, 3 — безымянный, 4 — мизинец)</span>
+    </div>
+    <div id="chordsContainer" class="chords-grid"></div>
+  </section>
+
+  <!-- 2. КАК ЧИТАТЬ ТАБУЛАТУРЫ -->
+  <section class="guide-section">
+    <h2>2. Как читать табулатуры (табы)</h2>
+    <p>Табулатура — это схематичный вид грифа гитары сверху (как будто вы опустили голову и смотрите на струны). Читается <strong>слева направо</strong>.</p>
+    <ul>
+      <li><strong>6 горизонтальных линий</strong> — это 6 струн гитары. Самая верхняя линия (<strong>e</strong>) — самая тонкая 1-я струна, самая нижняя (<strong>E</strong>) — самая толстая 6-я басовая струна.</li>
+      <li><strong>Цифры на линиях</strong> — номер лада, на котором нужно зажать струну. <strong>0</strong> означает дёрнуть открытую струну (ничего не зажимая).</li>
+      <li><strong>Цифры друг под другом</strong> — играются одновременно (аккордом).</li>
+    </ul>
+
+    <div class="tab-example-box">
+      <div style="color:#9e9e9e; font-size:0.85em; margin-bottom:6px;">Пример: вступление из песни «Лесник» (играется по одной ноте слева направо)</div>
+      <pre class="tab-code">e|-------------------------|-------------------------|
+B|-------------------------|-------------------------|
+G|-------2-----2-----0-----|-------2-----2-----0-----|
+D|----2-----2-----2-----2--|----2-----2-----2-----2--|
+A|-0-----------------------|-0-----------------------|
+E|-------------------------|-------------------------|</pre>
+    </div>
+
+    <div class="tab-symbols-grid">
+      <div class="tab-symbol-item"><code>h</code> (hammer-on) — <strong>5h7</strong>: дёрнуть 5-й лад и резко ударить пальцем по 7-му без медиатора.</div>
+      <div class="tab-symbol-item"><code>p</code> (pull-off) — <strong>7p5</strong>: зажать 7-й и 5-й лады, дёрнуть 7-й и сдёрнуть палец, чтобы зазвучал 5-й.</div>
+      <div class="tab-symbol-item"><code>/</code> и <code>\</code> (слайд) — <strong>5/7</strong>: зажать 5-й лад, дёрнуть и проскользить пальцем до 7-го лада.</div>
+      <div class="tab-symbol-item"><code>b</code> (бенд/подтяжка) — <strong>7b9</strong>: зажать 7-й лад и потянуть струну вверх, пока не зазвучит нота 9-го лада.</div>
+      <div class="tab-symbol-item"><code>~</code> (вибрато) — <strong>7~</strong>: слегка покачивать палец на 7-м ладу, чтобы нота красиво «пела».</div>
+      <div class="tab-symbol-item"><code>x</code> (глушка) — приложить пальцы к струнам не зажимая и ударить, получив сухой щелчок.</div>
+    </div>
+  </section>
+
+  <!-- 3. ВИДЫ БОЯ -->
+  <section class="guide-section">
+    <h2>3. Основные виды боя (включая галоп и панк-чёс)</h2>
+    <div class="legend-bar">
+      <span><strong>↓</strong> — удар вниз</span>
+      <span><strong>↑</strong> — удар вверх</span>
+      <span><strong>✕</strong> — удар вниз с глушением ладонью</span>
+      <span><strong>(↓)</strong> — акцент (более сильный удар)</span>
+    </div>
+
+    <div class="strum-grid">
+      <div class="strum-item">
+        <div class="strum-title">1. Бой «Галоп» (фирменный драйв КиШа)</div>
+        <div class="strum-arrows">↓  ↓↑  ↓  ↓↑</div>
+        <div class="strum-desc">Имитирует топот копыт: один чёткий удар вниз и сразу два быстрых «вниз-вверх». Идеально для «Охотника», «Северного флота» и «Смельчака и ветра».</div>
       </div>
-      <div class="chord-card">
-        <div class="chord-name">C (До-мажор)</div>
-        <pre class="chord-tab">e|-0-
-B|-1-
-G|-0-
-D|-2-
-A|-3-
-E|-X-</pre>
+
+      <div class="strum-item">
+        <div class="strum-title">2. Панк-чёс (быстрые удары вниз)</div>
+        <div class="strum-arrows">↓  (↓)  ↓  (↓)  ↓  (↓)</div>
+        <div class="strum-desc">Классический панк-ритм: быстрые ровные удары только вниз с сильным акцентом на каждый второй удар. Подходит для «Дурака и молнии» и «Камнем по голове».</div>
       </div>
-      <div class="chord-card">
-        <div class="chord-name">Dm (Ре-минор)</div>
-        <pre class="chord-tab">e|-1-
-B|-3-
-G|-2-
-D|-0-
-A|-X-
-E|-X-</pre>
+
+      <div class="strum-item">
+        <div class="strum-title">3. Бой «Шестёрка» (главный универсальный)</div>
+        <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↑</div>
+        <div class="strum-desc">Главный бой русского рока. Подходит для «Лесника», «Куклы колдуна», «Прыгну со скалы» и десятков других песен.</div>
       </div>
-      <div class="chord-card">
-        <div class="chord-name">Em (Ми-минор)</div>
-        <pre class="chord-tab">e|-0-
-B|-0-
-G|-0-
-D|-2-
-A|-2-
-E|-0-</pre>
+
+      <div class="strum-item">
+        <div class="strum-title">4. Бой «Шестёрка с глушением»</div>
+        <div class="strum-arrows">↓  ✕  ↑  ↑  ✕  ↑</div>
+        <div class="strum-desc">Добавляет чёткий ударный щелчок на 2-й и 5-й доли. Отлично качает в «Мёртвом анархисте», «Роме» и «Ели мясо мужики».</div>
       </div>
-      <div class="chord-card">
-        <div class="chord-name">E (Ми-мажор)</div>
-        <pre class="chord-tab">e|-0-
-B|-0-
-G|-1-
-D|-2-
-A|-2-
-E|-0-</pre>
+
+      <div class="strum-item">
+        <div class="strum-title">5. Бой «Четвёрка» (простой ритмичный)</div>
+        <div class="strum-arrows">↓  ↓  ↑  ↑  (или ↓ ✕ ↑ ✕)</div>
+        <div class="strum-desc">Короткий и энергичный бой, когда аккорды меняются очень часто (каждые 2 секунды).</div>
       </div>
-      <div class="chord-card">
-        <div class="chord-name">G (Соль-мажор)</div>
-        <pre class="chord-tab">e|-3-
-B|-0-
-G|-0-
-D|-0-
-A|-2-
-E|-3-</pre>
+
+      <div class="strum-item">
+        <div class="strum-title">6. Бой «Восьмёрка» (для баллад)</div>
+        <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↓  ↓  ↑</div>
+        <div class="strum-desc">Глубокий, тягучий бой для медленных и драматичных песен («Воспоминания о былой любви», «Медведь»).</div>
       </div>
-      <div class="chord-card">
-        <div class="chord-name">D (Ре-мажор)</div>
-        <pre class="chord-tab">e|-2-
-B|-3-
-G|-2-
-D|-0-
-A|-X-
-E|-X-</pre>
+
+      <div class="strum-item">
+        <div class="strum-title">7. «Цоевский» бой (Звезда по имени Солнце)</div>
+        <div class="strum-arrows">↓  ↑  ✕  ↑  ↓  ↑  ✕  ↑</div>
+      <div class="strum-item">
+        <div class="strum-title">7. «Цоевский» бой (Звезда по имени Солнце)</div>
+        <div class="strum-arrows">↓  ↑  ✕  ↑  ↓  ↑  ✕  ↑</div>
+        <div class="strum-desc">Быстрый, плотный бой с регулярным глушением, который легко ложится на любые бодрые дворовые песни.</div>
       </div>
-      <div class="chord-card">
-        <div class="chord-name">F (Баррэ 1 лад)</div>
-        <pre class="chord-tab">e|-1-
-B|-1-
-G|-2-
-D|-3-
-A|-3-
-E|-1-</pre>
+
+      <div class="strum-item">
+        <div class="strum-title">8. Перебор «Восьмёрка» (вместо боя)</div>
+        <div class="strum-arrows">Бас - 3 - 2 - 3 - 1 - 3 - 2 - 3</div>
+        <div class="strum-desc">Играется пальцами правой руки: большой палец дёргает басовую струну (4, 5 или 6), а указательный, средний и безымянный перебирают 3-ю, 2-ю и 1-ю струны.</div>
       </div>
     </div>
   </section>
 
-  <!-- 2. ВИДЫ БОЯ -->
+  <!-- 4. ПЕСНИ ПО СЛОЖНОСТИ -->
   <section class="guide-section">
-    <h2>2. Основные виды боя</h2>
-    <p><strong>↓</strong> — удар вниз, <strong>↑</strong> — удар вверх, <strong>✕</strong> — глушение струн ладонью.</p>
-
-    <div class="strum-item">
-      <div class="strum-title">Бой «Шестёрка» (главный для панк-сказок)</div>
-      <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↑</div>
-      <div>Подходит для большинства песен: «Лесник», «Кукла колдуна», «Прыгну со скалы».</div>
-    </div>
-
-    <div class="strum-item">
-      <div class="strum-title">Бой «Шестёрка с глушением»</div>
-      <div class="strum-arrows">↓  ✕  ↑  ↑  ✕  ↑</div>
-      <div>Даёт ритмичный «кач» и ударный звук, отлично ложится на «Мёртвого анархиста» и «Ром».</div>
-    </div>
-
-    <div class="strum-item">
-      <div class="strum-title">Бой «Четвёрка» (простой)</div>
-      <div class="strum-arrows">↓  ↓  ↑  ↑  (или ↓ ✕ ↑ ✕)</div>
-      <div>Быстрый и простой бой для бодрых песен в высоком темпе («Дурак и молния», «Камнем по голове»).</div>
-    </div>
-
-    <div class="strum-item">
-      <div class="strum-title">Бой «Восьмёрка» (для баллад)</div>
-      <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↓  ↓  ↑</div>
-      <div>Медленный и глубокий бой для лирических песен («Воспоминания о былой любви», «Медведь»).</div>
-    </div>
-  </section>
-
-  <!-- 3. ПЕСНИ ПО СЛОЖНОСТИ -->
-  <section class="guide-section">
-    <h2>3. Песни «Короля и Шута» по уровням сложности</h2>
+    <h2>4. Песни «Короля и Шута» по уровням сложности</h2>
     <div class="difficulty-grid">
       <div class="diff-card diff-easy">
         <h3 style="color: #69f0ae;">🟢 Простые (без баррэ)</h3>
         <ul>
-          <li><strong>Лесник</strong> — <span class="chord-badge">Am F C G</span> (можно заменить F на Fmaj7)</li>
+          <li><strong>Лесник</strong> — <span class="chord-badge">Am F C G</span> (F можно заменить на Fmaj7)</li>
           <li><strong>Прыгну со скалы</strong> — <span class="chord-badge">Em C G D</span></li>
           <li><strong>Дурак и молния</strong> — <span class="chord-badge">Am C G E</span></li>
           <li><strong>Ели мясо мужики</strong> — <span class="chord-badge">Am Dm E</span></li>
@@ -253,19 +317,82 @@ E|-1-</pre>
     </div>
   </section>
 
-  <!-- 4. ФИРМЕННЫЕ СВЯЗКИ АККОРДОВ -->
-  <section class="guide-section">
-    <h2>4. Фирменные «кишовские» связки аккордов</h2>
-    <ul>
-      <li><strong>Классическая панк-сказка:</strong> <span class="chord-badge">Am — F — C — G</span> или <span class="chord-badge">Am — Dm — E — Am</span> с резким переходом на аккорд <span class="chord-badge">E</span> в конце строчки («Лесник», «Охотник», «Смельчак и ветер»).</li>
-      <li><strong>Мелодичные баллады:</strong> <span class="chord-badge">Em — C — G — D</span> (бодрый бой шестёркой с акцентом на 2-й и 4-й удар).</li>
-      <li><strong>Мрачные баллады в стиле «Театра демона»:</strong> <span class="chord-badge">Dm — B (Си-бемоль) — C — A7</span>.</li>
-    </ul>
-  </section>
-
   <footer>
     <p>Панки, хой! <a href="index.html" class="back-link">Вернуться на главную</a></p>
   </footer>
+
+  <script>
+    const basicChords = [
+      { name: "Am", desc: "Ля-минор",        frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0] },
+      { name: "A",  desc: "Ля-мажор",        frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0] },
+      { name: "A7", desc: "Ля-септ",         frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0] },
+      { name: "C",  desc: "До-мажор",        frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] },
+      { name: "Dm", desc: "Ре-минор",        frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
+      { name: "D",  desc: "Ре-мажор",        frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2] },
+      { name: "D7", desc: "Ре-септ",         frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3] },
+      { name: "Em", desc: "Ми-минор",        frets:,  fingers: [0, 2, 3, 0, 0, 0] },
+      { name: "E",  desc: "Ми-мажор",        frets:,  fingers: [0, 2, 3, 1, 0, 0] },
+      { name: "E7", desc: "Ми-септ",         frets:,  fingers: [0, 2, 0, 1, 0, 0] },
+      { name: "G",  desc: "Соль-мажор",      frets:,  fingers: [2, 1, 0, 0, 0, 3] },
+      { name: "H7", desc: "Си-септ",         frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4] },
+      { name: "F",  desc: "Фа-мажор (баррэ)",frets:,  fingers:, barre: { fret: 1, from: 0, to: 5 } },
+      { name: "Hm", desc: "Си-минор (баррэ)",frets: [-1, 2, 4, 4, 3, 2], fingers:, barre: { fret: 2, from: 1, to: 5 } }
+    ];
+
+    const container = document.getElementById('chordsContainer');
+
+    basicChords.forEach(ch => {
+      let svg = `<svg width="120" height="135" viewBox="0 0 120 135">`;
+      svg += `<line x1="20" y1="24" x2="100" y2="24" stroke="#ffffff" stroke-width="4" />`;
+
+      for (let f = 1; f <= 4; f++) {
+        const y = 24 + f * 24;
+        svg += `<line x1="20" y1="${y}" x2="100" y2="${y}" stroke="#555" stroke-width="1.5" />`;
+      }
+
+      for (let s = 0; s < 6; s++) {
+        const x = 20 + s * 16;
+        const thickness = 2.2 - s * 0.25;
+        svg += `<line x1="${x}" y1="24" x2="${x}" y2="120" stroke="#9e9e9e" stroke-width="${thickness}" />`;
+
+        if (ch.frets[s] === -1) {
+          svg += `<text x="${x}" y="15" fill="#ff5252" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">✕</text>`;
+        } else if (ch.frets[s] === 0) {
+          svg += `<circle cx="${x}" cy="11" r="4" fill="none" stroke="#69f0ae" stroke-width="1.8" />`;
+        }
+      }
+
+      if (ch.barre) {
+        const x1 = 20 + ch.barre.from * 16 - 5;
+        const x2 = 20 + ch.barre.to * 16 + 5;
+        const y = 24 + (ch.barre.fret - 0.5) * 24;
+        svg += `<rect x="${x1}" y="${y - 7}" width="${x2 - x1}" height="14" rx="7" fill="#d32f2f" />`;
+      }
+
+      for (let s = 0; s < 6; s++) {
+        const fret = ch.frets[s];
+        if (fret > 0) {
+          const x = 20 + s * 16;
+          const y = 24 + (fret - 0.5) * 24;
+          svg += `<circle cx="${x}" cy="${y}" r="7.5" fill="#ff5252" stroke="#141417" stroke-width="1.5" />`;
+          if (ch.fingers[s] > 0) {
+            svg += `<text x="${x}" y="${y + 3.5}" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">${ch.fingers[s]}</text>`;
+          }
+        }
+      }
+
+      svg += `</svg>`;
+
+      const card = document.createElement('div');
+      card.className = 'chord-card';
+      card.innerHTML = `
+        <div class="chord-name">${ch.name}</div>
+        <div class="chord-desc">${ch.desc}</div>
+        ${svg}
+      `;
+      container.appendChild(card);
+    });
+  </script>
 
 </body>
 </html>
