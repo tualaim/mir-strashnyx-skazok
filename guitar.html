@@ -101,7 +101,7 @@
       font-size: 1.1em;
     }
 
-    /* Карточки боя */
+    /* Карточки боя и переборов */
     .strum-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -164,7 +164,8 @@
       font-family: monospace;
       font-size: 0.9em;
     }
-    /* Карточки видов гитар и эффектов */
+
+    /* Виды гитар и эффекты */
     .gear-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -178,11 +179,7 @@
       border-radius: 8px;
       padding: 15px 18px;
     }
-    .gear-card h3 {
-      margin: 0 0 6px 0;
-      color: #ffffff;
-      font-size: 1.1em;
-    }
+    .gear-card h3 { margin: 0 0 6px 0; color: #ffffff; font-size: 1.1em; }
     .gear-tag {
       display: inline-block;
       background: rgba(255, 82, 82, 0.15);
@@ -193,13 +190,9 @@
       border-radius: 4px;
       margin-bottom: 8px;
     }
-    .gear-card p {
-      margin: 0;
-      font-size: 0.9em;
-      color: #cccccc;
-      line-height: 1.45;
-    }
-    /* Интерактивный метроном и тюнер */
+    .gear-card p { margin: 0; font-size: 0.9em; color: #cccccc; line-height: 1.45; }
+
+    /* Интерактивный метроном, тюнер и тренажёр */
     .studio-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -215,57 +208,12 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .tool-box h3 {
-      margin: 0 0 12px 0;
-      color: #ff8a80;
-      font-size: 1.15em;
-    }
-    .bpm-display {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .bpm-number {
-      font-size: 2em;
-      font-weight: bold;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-    .metro-led {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background-color: #333;
-      transition: background-color 0.08s ease, box-shadow 0.08s ease;
-    }
-    .metro-led.active {
-      background-color: #ff5252;
-      box-shadow: 0 0 15px #ff5252;
-    }
-    .metro-led.accent {
-      background-color: #69f0ae;
-      box-shadow: 0 0 18px #69f0ae;
-    }
-    .bpm-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 12px 0;
-    }
-    .preset-btn {
-      background: #1e1e24;
-      border: 1px solid #3a3a42;
-      color: #cccccc;
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 0.8em;
-      cursor: pointer;
-    }
-    .preset-btn:hover {
-      border-color: #ff5252;
-      color: #ffffff;
-    }
+    .tool-box h3 { margin: 0 0 12px 0; color: #ff8a80; font-size: 1.15em; }
+    .bpm-display { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .bpm-number { font-size: 2em; font-weight: bold; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .metro-led { width: 18px; height: 18px; border-radius: 50%; background-color: #333; transition: all 0.08s ease; }
+    .metro-led.active { background-color: #ff5252; box-shadow: 0 0 15px #ff5252; }
+    .metro-led.accent { background-color: #69f0ae; box-shadow: 0 0 18px #69f0ae; }
     .metro-start-btn {
       background: linear-gradient(135deg, #c62828 0%, #8e0000 100%);
       color: #ffffff;
@@ -277,17 +225,8 @@
       cursor: pointer;
       margin-top: 8px;
     }
-    .metro-start-btn.running {
-      background: #2e7d32;
-    }
-
-    /* Кнопки струн тюнера */
-    .tuner-strings {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 10px 0;
-    }
+    .metro-start-btn.running { background: #2e7d32; }
+    .tuner-strings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
     .string-btn {
       background: #1c1c22;
       border: 1px solid #3a3a42;
@@ -298,47 +237,17 @@
       text-align: center;
       transition: all 0.15s ease;
     }
-    .string-btn:hover {
-      border-color: #69f0ae;
-    }
-    .string-btn.playing {
-      background: #1b3826;
-      border-color: #69f0ae;
-      box-shadow: 0 0 12px rgba(105, 240, 174, 0.35);
-    }
-    .string-note {
-      font-size: 1.25em;
-      font-weight: bold;
-      color: #69f0ae;
-    }
-    .string-num {
-      font-size: 0.78em;
-      color: #9e9e9e;
-    }
-
-    /* Таблица замены сложных аккордов */
-    .cheat-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.92em;
-    }
-    .cheat-table th, .cheat-table td {
-      border: 1px solid #2e2e34;
-      padding: 10px 12px;
-      text-align: left;
-    }
-    .cheat-table th {
-      background-color: #141417;
-      color: #ff8a80;
-    }
-    .cheat-table tr:nth-child(even) {
-      background-color: #17171b;
-    }
-
+    .string-btn:hover { border-color: #69f0ae; }
+    .string-btn.playing { background: #1b3826; border-color: #69f0ae; box-shadow: 0 0 12px rgba(105, 240, 174, 0.35); }
+    .string-note { font-size: 1.25em; font-weight: bold; color: #69f0ae; }
+    .string-num { font-size: 0.78em; color: #9e9e9e; }
+    .cheat-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92em; }
+    .cheat-table th, .cheat-table td { border: 1px solid #2e2e34; padding: 10px 12px; text-align: left; }
+    .cheat-table th { background-color: #141417; color: #ff8a80; }
+    .cheat-table tr:nth-child(even) { background-color: #17171b; }
   </style>
 </head>
-<body>
+<body class="theme-guitar">
 
   <nav><a href="index.html" class="back-link">← На главную страницу</a></nav>
 
@@ -359,7 +268,7 @@
     <div id="chordsContainer" class="chords-grid"></div>
   </section>
 
-  <!-- 1.5. ПРОДВИНУТЫЕ АККОРДЫ (КВИНТЫ, БАРРЭ, SUS И DIM) -->
+  <!-- 1.5. ПРОДВИНУТЫЕ АККОРДЫ -->
   <section class="guide-section">
     <h2>1.5. Продвинутые аккорды: панк-квинты, баррэ и сказочные переходы</h2>
     <div class="legend-bar">
@@ -373,15 +282,14 @@
   <!-- 2. КАК ЧИТАТЬ ТАБУЛАТУРЫ -->
   <section class="guide-section">
     <h2>2. Как читать табулатуры (табы)</h2>
-    <p>Табулатура — это схематичный вид грифа гитары сверху (как будто вы опустили голову и смотрите на струны). Читается <strong>слева направо</strong>.</p>
+    <p>Табулатура — это схематичный вид грифа гитары сверху. Читается <strong>слева направо</strong>.</p>
     <ul>
-      <li><strong>6 горизонтальных линий</strong> — это 6 струн гитары. Самая верхняя линия (<strong>e</strong>) — самая тонкая 1-я струна, самая нижняя (<strong>E</strong>) — самая толстая 6-я басовая струна.</li>
-      <li><strong>Цифры на линиях</strong> — номер лада, на котором нужно зажать струну. <strong>0</strong> означает дёрнуть открытую струну (ничего не зажимая).</li>
+      <li><strong>6 горизонтальных линий</strong> — это 6 струн. Самая верхняя (<strong>e</strong>) — тонкая 1-я струна, самая нижняя (<strong>E</strong>) — толстая 6-я басовая струна.</li>
+      <li><strong>Цифры на линиях</strong> — номер лада. <strong>0</strong> — открытая струна.</li>
       <li><strong>Цифры друг под другом</strong> — играются одновременно (аккордом).</li>
     </ul>
-
     <div class="tab-example-box">
-      <div style="color:#9e9e9e; font-size:0.85em; margin-bottom:6px;">Пример: вступление из песни «Лесник» (играется по одной ноте слева направо)</div>
+      <div style="color:#9e9e9e; font-size:0.85em; margin-bottom:6px;">Пример: вступление из песни «Лесник»</div>
       <pre class="tab-code">e|-------------------------|-------------------------|
 B|-------------------------|-------------------------|
 G|-------2-----2-----0-----|-------2-----2-----0-----|
@@ -389,18 +297,17 @@ D|----2-----2-----2-----2--|----2-----2-----2-----2--|
 A|-0-----------------------|-0-----------------------|
 E|-------------------------|-------------------------|</pre>
     </div>
-
     <div class="tab-symbols-grid">
       <div class="tab-symbol-item"><code>h</code> (hammer-on) — <strong>5h7</strong>: дёрнуть 5-й лад и резко ударить пальцем по 7-му без медиатора.</div>
-      <div class="tab-symbol-item"><code>p</code> (pull-off) — <strong>7p5</strong>: зажать 7-й и 5-й лады, дёрнуть 7-й и сдёрнуть палец, чтобы зазвучал 5-й.</div>
-      <div class="tab-symbol-item"><code>/</code> и <code>\</code> (слайд) — <strong>5/7</strong>: зажать 5-й лад, дёрнуть и проскользить пальцем до 7-го лада.</div>
-      <div class="tab-symbol-item"><code>b</code> (бенд/подтяжка) — <strong>7b9</strong>: зажать 7-й лад и потянуть струну вверх, пока не зазвучит нота 9-го лада.</div>
-      <div class="tab-symbol-item"><code>~</code> (вибрато) — <strong>7~</strong>: слегка покачивать палец на 7-м ладу, чтобы нота красиво «пела».</div>
-      <div class="tab-symbol-item"><code>x</code> (глушка) — приложить пальцы к струнам не зажимая и ударить, получив сухой щелчок.</div>
+      <div class="tab-symbol-item"><code>p</code> (pull-off) — <strong>7p5</strong>: дёрнуть 7-й и сдёрнуть палец, чтобы зазвучал 5-й.</div>
+      <div class="tab-symbol-item"><code>/</code> и <code>\</code> (слайд) — <strong>5/7</strong>: зажать 5-й лад, дёрнуть и проскользить до 7-го.</div>
+      <div class="tab-symbol-item"><code>b</code> (бенд) — <strong>7b9</strong>: потянуть струну вверх до высоты 9-го лада.</div>
+      <div class="tab-symbol-item"><code>~</code> (вибрато) — <strong>7~</strong>: покачивать палец на ладу для «певучести».</div>
+      <div class="tab-symbol-item"><code>x</code> (глушка) — приглушить струны пальцами и ударить, получив щелчок.</div>
     </div>
   </section>
 
-  <!-- 3. ВИДЫ БОЯ -->
+  <!-- 3. ОСНОВНЫЕ ВИДЫ БОЯ -->
   <section class="guide-section">
     <h2>3. Основные виды боя (включая галоп и панк-чёс)</h2>
     <div class="legend-bar">
@@ -414,49 +321,49 @@ E|-------------------------|-------------------------|</pre>
       <div class="strum-item">
         <div class="strum-title">1. Бой «Галоп» (фирменный драйв КиШа)</div>
         <div class="strum-arrows">↓  ↓↑  ↓  ↓↑</div>
-        <div class="strum-desc">Имитирует топот копыт: один чёткий удар вниз и сразу два быстрых «вниз-вверх». Идеально для «Охотника», «Северного флота» и «Смельчака и ветра».</div>
+        <div class="strum-desc">Имитирует топот копыт: «Охотник», «Северный флот», «Смельчак и ветер».</div>
       </div>
 
       <div class="strum-item">
         <div class="strum-title">2. Панк-чёс (быстрые удары вниз)</div>
         <div class="strum-arrows">↓  (↓)  ↓  (↓)  ↓  (↓)</div>
-        <div class="strum-desc">Классический панк-ритм: быстрые ровные удары только вниз с сильным акцентом на каждый второй удар. Подходит для «Дурака и молнии» и «Камнем по голове».</div>
+        <div class="strum-desc">Быстрые удары только вниз с акцентом на каждый второй удар («Дурак и молния»).</div>
       </div>
 
       <div class="strum-item">
         <div class="strum-title">3. Бой «Шестёрка» (главный универсальный)</div>
         <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↑</div>
-        <div class="strum-desc">Главный бой русского рока. Подходит для «Лесника», «Куклы колдуна», «Прыгну со скалы» и десятков других песен.</div>
+        <div class="strum-desc">Главный бой русского рока («Лесник», «Кукла колдуна», «Прыгну со скалы»).</div>
       </div>
 
       <div class="strum-item">
         <div class="strum-title">4. Бой «Шестёрка с глушением»</div>
         <div class="strum-arrows">↓  ✕  ↑  ↑  ✕  ↑</div>
-        <div class="strum-desc">Добавляет чёткий ударный щелчок на 2-й и 5-й доли. Отлично качает в «Мёртвом анархисте», «Роме» и «Ели мясо мужики».</div>
+        <div class="strum-desc">Чёткий щелчок на 2-й и 5-й доли («Мёртвый анархист», «Ром», «Ели мясо мужики»).</div>
       </div>
 
       <div class="strum-item">
         <div class="strum-title">5. Бой «Четвёрка» (простой ритмичный)</div>
         <div class="strum-arrows">↓  ↓  ↑  ↑  (или ↓ ✕ ↑ ✕)</div>
-        <div class="strum-desc">Короткий и энергичный бой, когда аккорды меняются очень часто (каждые 2 секунды).</div>
+        <div class="strum-desc">Короткий бой при частой смене аккордов.</div>
       </div>
 
       <div class="strum-item">
         <div class="strum-title">6. Бой «Восьмёрка» (для баллад)</div>
         <div class="strum-arrows">↓  ↓  ↑  ↑  ↓  ↓  ↓  ↑</div>
-        <div class="strum-desc">Глубокий, тягучий бой для медленных и драматичных песен («Воспоминания о былой любви», «Медведь»).</div>
+        <div class="strum-desc">Глубокий бой для медленных песен («Воспоминания о былой любви», «Медведь»).</div>
       </div>
 
-
+      <div class="strum-item">
         <div class="strum-title">7. «Цоевский» бой (Звезда по имени Солнце)</div>
         <div class="strum-arrows">↓  ↑  ✕  ↑  ↓  ↑  ✕  ↑</div>
-        <div class="strum-desc">Быстрый, плотный бой с регулярным глушением, который легко ложится на любые бодрые дворовые песни.</div>
+        <div class="strum-desc">Быстрый плотный бой с регулярным глушением.</div>
       </div>
 
       <div class="strum-item">
         <div class="strum-title">8. Перебор «Восьмёрка» (вместо боя)</div>
         <div class="strum-arrows">Бас - 3 - 2 - 3 - 1 - 3 - 2 - 3</div>
-        <div class="strum-desc">Играется пальцами правой руки: большой палец дёргает басовую струну (4, 5 или 6), а указательный, средний и безымянный перебирают 3-ю, 2-ю и 1-ю струны.</div>
+        <div class="strum-desc">Большой палец дёргает бас, остальные перебирают 3-ю, 2-ю и 1-ю струны.</div>
       </div>
     </div>
   </section>
@@ -468,7 +375,7 @@ E|-------------------------|-------------------------|</pre>
       <div class="diff-card diff-easy">
         <h3 style="color: #69f0ae;">🟢 Простые (без баррэ)</h3>
         <ul>
-          <li><strong>Лесник</strong> — <span class="chord-badge">Am F C G</span> (F можно заменить на Fmaj7)</li>
+          <li><strong>Лесник</strong> — <span class="chord-badge">Am F C G</span> (F → Fmaj7)</li>
           <li><strong>Прыгну со скалы</strong> — <span class="chord-badge">Em C G D</span></li>
           <li><strong>Дурак и молния</strong> — <span class="chord-badge">Am C G E</span></li>
           <li><strong>Ели мясо мужики</strong> — <span class="chord-badge">Am Dm E</span></li>
@@ -478,24 +385,25 @@ E|-------------------------|-------------------------|</pre>
       <div class="diff-card diff-medium">
         <h3 style="color: #ffb74d;">🟡 Средние (с баррэ и сменой темпа)</h3>
         <ul>
-          <li><strong>Кукла колдуна</strong> — <span class="chord-badge">Am F Dm E</span> + быстрые переходы</li>
-          <li><strong>Мёртвый анархист</strong> — <span class="chord-badge">Am C G E</span> + бой с глушением</li>
+          <li><strong>Кукла колдуна</strong> — <span class="chord-badge">Am F Dm E</span></li>
+          <li><strong>Мёртвый анархист</strong> — <span class="chord-badge">Am C G E</span></li>
           <li><strong>Проклятый старый дом</strong> — <span class="chord-badge">Em C Am H7</span></li>
           <li><strong>Камнем по голове</strong> — <span class="chord-badge">Dm B C A</span></li>
         </ul>
       </div>
 
       <div class="diff-card diff-hard">
-        <h3 style="color: #ff5252;">🔴 Тяжёлые (сложный ритм, переборы, соло)</h3>
+        <h3 style="color: #ff5252;">🔴 Тяжёлые (сложный ритм, переборы)</h3>
         <ul>
-          <li><strong>Воспоминания о былой любви</strong> — классический перебор + баррэ на высоких ладах</li>
-          <li><strong>Танец злобного гения</strong> — смена тональности, много проходящих аккордов</li>
-          <li><strong>Медведь</strong> — сложная динамика от тихого перебора к мощному бою</li>
+          <li><strong>Воспоминания о былой любви</strong> — перебор + высокие баррэ</li>
+          <li><strong>Танец злобного гения</strong> — смена тональности</li>
+          <li><strong>Медведь</strong> — сложная динамика</li>
           <li><strong>Фокусник</strong> — быстрые сбивки и нестандартные аккорды</li>
         </ul>
       </div>
     </div>
   </section>
+
   <!-- 5. ВИДЫ ГИТАР -->
   <section class="guide-section">
     <h2>5. Виды гитар: чем они отличаются</h2>
@@ -503,25 +411,25 @@ E|-------------------------|-------------------------|</pre>
       <div class="gear-card">
         <h3>🎻 Классическая гитара</h3>
         <span class="gear-tag">Нейлоновые струны • Широкий гриф</span>
-        <p>Мягкий, тёплый звук, струны не режут пальцы на старте. Широкий гриф удобен для переборов и классики, но для панк-боя медиатором и баррэ она подходит хуже.</p>
+        <p>Мягкий тёплый звук, струны не режут пальцы. Удобна для переборов и классики.</p>
       </div>
 
       <div class="gear-card">
-        <h3>🪵 Акустическая (Вестерн / Дредноут)</h3>
+        <h3>🪵 Акустическая (Вестерн)</h3>
         <span class="gear-tag">Металлические струны • Узкий гриф</span>
-        <p>Громкий, звонкий и пробивной звук — главный инструмент для русского рока, двора и концертов в духе «Акустического альбома» или «Театра демона».</p>
+        <p>Громкий, звонкий звук — главный инструмент для русского рока и двора.</p>
       </div>
 
       <div class="gear-card">
         <h3>⚡ Электрогитара</h3>
         <span class="gear-tag">Звукосниматели • Нужен комбик</span>
-        <p>Сама по себе почти не звучит без усилителя, но позволяет накрутить любой звук — от чистого звона до плотного панк-перегруза. Бывают с синглами (звонкие) и хамбакерами (жирные и мощные, как для панка).</p>
+        <p>Позволяет накрутить любой звук от чистого звона до плотного панк-перегруза.</p>
       </div>
 
       <div class="gear-card">
         <h3>🎸 Бас-гитара</h3>
         <span class="gear-tag">4 толстые струны • Фундамент ритма</span>
-        <p>Звучит на октаву ниже обычной гитары и вместе с барабанами держит весь кач песни (вспомните мощные басовые партии Балу и Захара в «Мёртвом анархисте» или «Проклятом старом доме»).</p>
+        <p>Звучит на октаву ниже и вместе с барабанами держит весь кач песни.</p>
       </div>
     </div>
   </section>
@@ -533,49 +441,37 @@ E|-------------------------|-------------------------|</pre>
       <div class="gear-card" style="border-top-color: #ff9800;">
         <h3>🔥 Overdrive (Овердрайв)</h3>
         <span class="gear-tag">Лёгкий ламповый перегруз</span>
-        <p>Мягкое «подгруженное» рычание, которое реагирует на силу удара по струнам: играешь тихо — звук почти чистый, бьёшь сильнее — появляется рок-н-ролльный хруст.</p>
+        <p>Мягкое «подгруженное» рычание, реагирующее на силу удара по струнам.</p>
       </div>
 
       <div class="gear-card" style="border-top-color: #f44336;">
         <h3>💥 Distortion (Дисторшн)</h3>
         <span class="gear-tag">Главный звук панка и метала</span>
-        <p>Жёсткий, плотный и агрессивный перегруз («жужжание»). Именно на нём играются все главные боевики «Короля и Шута» — «Лесник», «Ели мясо мужики», «Камнем по голове».</p>
+        <p>Жёсткий, плотный перегруз («жужжание») для главных боевиков КиШа.</p>
       </div>
 
       <div class="gear-card" style="border-top-color: #9c27b0;">
         <h3>🐝 Fuzz (Фузз)</h3>
         <span class="gear-tag">Грязный винтажный перегруз</span>
-        <p>Экстремально густой, «рваный» и жужжащий звук из 60–70-х годов, будто динамик усилителя слегка надорван. Отлично подходит для психоделических и гаражных риффов.</p>
+        <p>Экстремально густой, «рваный» звук в стиле 60–70-х годов.</p>
       </div>
 
       <div class="gear-card" style="border-top-color: #03a9f4;">
         <h3>🌊 Tremolo (Тремоло)</h3>
         <span class="gear-tag">Пульсация громкости / Рычаг</span>
-        <p>1) <strong>Эффект:</strong> быстрое циклическое изменение громкости звука (дрожание, как в старых вестернах и мистических фильмах).<br>2) <strong>Рычаг на гитаре:</strong> подвижный бридж с ручкой, позволяющий плавно понижать или повышать высоту ноты.</p>
+        <p>Быстрое дрожание громкости звука или подвижный рычаг на бридже гитары.</p>
       </div>
 
       <div class="gear-card" style="border-top-color: #00bcd4;">
         <h3>👯 Chorus (Хорус)</h3>
         <span class="gear-tag">Объём и «хор» гитар</span>
-        <p>Подмешивает к основному сигналу его слегка расстроенную копию, создавая ощущение, что одновременно играют две-три гитары. Делает чистый звук глубоким и сказочным.</p>
+        <p>Создаёт ощущение, что одновременно звучат две-три гитары.</p>
       </div>
 
       <div class="gear-card" style="border-top-color: #4caf50;">
-        <h3>🏔️ Delay (Дилей) и Reverb (Реверб)</h3>
+        <h3>🏔️ Delay и Reverb</h3>
         <span class="gear-tag">Эхо и объём помещения</span>
-        <p><strong>Reverb</strong> добавляет естественное гулкое эхо (будто играешь в огромном замке или соборе), а <strong>Delay</strong> повторяет сыгранную ноту несколько раз через заданную паузу.</p>
-      </div>
-
-      <div class="gear-card" style="border-top-color: #ffeb3b;">
-        <h3>🦆 Wah-Wah («Квак»)</h3>
-        <span class="gear-tag">Педаль экспрессии</span>
-        <p>Педаль, которую музыкант качает ногой во время игры — звук при этом «квакает», меняя тембр от глухого до пронзительного. Часто используется в гитарных соло.</p>
-      </div>
-
-      <div class="gear-card" style="border-top-color: #9e9e9e;">
-        <h3>🔇 Noise Gate (Шумодав)</h3>
-        <span class="gear-tag">Чистота в паузах</span>
-        <p>Обязательный помощник при сильном дисторшне: мгновенно отсекает фоновое гудение и шипение усилителя, как только гитарист глушит струны в паузах.</p>
+        <p>Reverb даёт гулкое эхо зала, а Delay повторяет сыгранную ноту несколько раз.</p>
       </div>
     </div>
   </section>
@@ -593,7 +489,7 @@ E|-------------------------|-------------------------|</pre>
           </div>
           <input type="range" id="bpmSlider" min="50" max="220" value="120" style="width:100%; accent-color:#ff5252; cursor:pointer;">
 
-                   <div style="margin: 12px 0;">
+          <div style="margin: 12px 0;">
             <label for="songTempoSelect" style="display:block; font-size:0.85em; color:#bdbdbd; margin-bottom:5px;">🎸 Или выберите песню для автоматической настройки темпа:</label>
             <select id="songTempoSelect" style="width:100%; background:#1c1c22; color:#ffffff; border:1px solid #3a3a42; padding:8px 10px; border-radius:6px; font-size:0.92em; cursor:pointer; outline:none;">
               <option value="">— Выбрать песню из списка —</option>
@@ -616,10 +512,13 @@ E|-------------------------|-------------------------|</pre>
               <option value="178">Дурак и молния (178 BPM — очень быстро)</option>
               <option value="185">Хардкор по-русски (185 BPM — ураган)</option>
             </select>
-        <button id="metroToggleBtn" class="metro-start-btn">▶ Запустить метроном</button>
-
           </div>
-
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button id="metroToggleBtn" class="metro-start-btn" style="flex:2; margin-top:0;">▶ Запустить метроном</button>
+          <button id="tapTempoBtn" class="settings-btn" style="flex:1; padding:10px;" title="Кликайте в ритм песни">👆 Настучать</button>
+        </div>
+      </div>
 
       <!-- Тюнер-камертон -->
       <div class="tool-box">
@@ -678,11 +577,153 @@ E|-------------------------|-------------------------|</pre>
     <p style="margin-top:12px; font-size:0.9em; color:#bdbdbd;">💡 <strong>Совет про каподастр:</strong> если песня играется на сплошных баррэ (например, <em>Fm — C# — G# — D#</em>), зажмите каподастр на <strong>1-м ладу</strong> и играйте её простыми открытыми аккордами <em>Em — C — G — D</em>!</p>
   </section>
 
+  <!-- 9. ОСНОВНЫЕ ВИДЫ ПЕРЕБОРОВ (АРПЕДЖИО) -->
+  <section class="guide-section">
+    <h2>9. Основные виды переборов (игра пальцами)</h2>
+    <div class="legend-bar">
+      <span><strong>Б (Бас)</strong> — играет большой палец: для <strong>Em, E, G, F</strong> это <strong>6-я</strong> струна; для <strong>Am, A, C, Hm</strong> — <strong>5-я</strong>; для <strong>Dm, D</strong> — <strong>4-я</strong> струна.</span>
+      <span><strong>3, 2, 1</strong> — указательный, средний и безымянный пальцы на соответствующих струнах.</span>
+    </div>
+
+    <div class="strum-grid">
+      <div class="strum-item">
+        <div class="strum-title">1. Перебор «Четвёрка» (самый простой)</div>
+        <div class="strum-arrows">Б — 3 — 2 — 1</div>
+        <div class="strum-desc">Отличный старт для новичков: дёргаете басовую струну, а затем по очереди спускаетесь вниз до 1-й струны.</div>
+      </div>
+
+      <div class="strum-item">
+        <div class="strum-title">2. Перебор «Шестёрка» (лирический)</div>
+        <div class="strum-arrows">Б — 3 — 2 — 1 — 2 — 3</div>
+        <div class="strum-desc">Плавный волнообразный перебор (вниз и обратно вверх). Подходит для медленных вступлений и куплетов.</div>
+      </div>
+
+      <div class="strum-item">
+        <div class="strum-title">3. Перебор «Восьмёрка» (главный для баллад)</div>
+        <div class="strum-arrows">Б — 3 — 2 — 3 — 1 — 3 — 2 — 3</div>
+        <div class="strum-desc">Самый популярный перебор в русском роке. Звучит богато и объёмно («Воспоминания о былой любви», «Медведь»).</div>
+      </div>
+
+      <div class="strum-item">
+        <div class="strum-title">4. Перебор «Вальс» (щипок)</div>
+        <div class="strum-arrows">Б — (3+2+1) — (3+2+1)</div>
+        <div class="strum-desc">Счёт на три («раз-два-три»): сначала бас, затем два одновременных щипка трёх нижних струн.</div>
+      </div>
+
+      <div class="strum-item">
+        <div class="strum-title">5. Перебор «Блатной / Дворовый»</div>
+        <div class="strum-arrows">Б — 3 — (2+1) — 3</div>
+        <div class="strum-desc">Ритмичный перебор с одновременным подцепом 1-й и 2-й струн — звучит живо и с лёгким качем.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. РАСШИРЕННЫЙ ТРЕНАЖЁР СМЕНЫ АККОРДОВ -->
+  <section class="guide-section">
+    <h2>10. Тренажёр быстрой смены аккордов (2, 3 и 4 аккорда)</h2>
+    <p style="font-size:0.92em; color:#bdbdbd; margin-top:0;">Выберите связку (от 2 до 4 аккордов) и время тренировки. Жмите <strong>Пробел</strong> или кнопку каждый раз, когда чисто переставили всю цепочку или очередной аккорд.</p>
+
+    <div class="tool-box" style="max-width: 640px; margin: 14px auto 0 auto;">
+      <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+        <select id="chordPairSelect" style="flex:3; min-width: 240px; background:#1c1c22; color:#fff; border:1px solid #3a3a42; padding:9px 10px; border-radius:6px; font-size:0.95em; cursor:pointer;">
+          <optgroup label="🟢 Пары (2 аккорда — для старта)">
+            <option value="Am ↔ C">1. Am ↔ C (базовая смена)</option>
+            <option value="Em ↔ Am">2. Em ↔ Am (перенос аппликатуры)</option>
+            <option value="Am ↔ Dm">3. Am ↔ Dm (минорный переход)</option>
+            <option value="Dm ↔ E">4. Dm ↔ E (резкий переход КиШа)</option>
+            <option value="C ↔ G">5. C ↔ G (растяжка пальцев)</option>
+            <option value="D ↔ G">6. D ↔ G (открытый мажор)</option>
+            <option value="A ↔ E">7. A ↔ E (быстрая смена)</option>
+            <option value="Am ↔ F">8. Am ↔ F (первое баррэ)</option>
+            <option value="Em ↔ Hm">9. Em ↔ Hm (баррэ от 5-й струны)</option>
+            <option value="Dm ↔ B">10. Dm ↔ B (баррэ Си-бемоль)</option>
+          </optgroup>
+            <optgroup label="🟡 Цепочки из 3 аккордов">
+            <option value="Am → Dm → E">11. Am → Dm → E (классика русского рока)</option>
+            <option value="Em → Am → H7">12. Em → Am → H7 (мистический ход)</option>
+            <option value="G → D → Em">13. G → D → Em (светлый мажор)</option>
+            <option value="C → G → Am">14. C → G → Am (поп-панк основа)</option>
+            <option value="Dm → B → A">15. Dm → B → A (драматичный ход)</option>
+            <option value="Am → F → G">16. Am → F → G (панк-разгон)</option>
+            <option value="Em → C → D">17. Em → C → D (бодрый ритм)</option>
+            <option value="Hm → G → A">18. Hm → G → A (связка с баррэ)</option>
+            <option value="E5 → C5 → D5">19. E5 → C5 → D5 (пауэр-аккорды / квинты)</option>
+            <option value="A5 → F5 → G5">20. A5 → F5 → G5 (скоростные квинты)</option>
+          </optgroup>
+
+          <optgroup label="🔴 Полноценные квадраты из 4 аккордов">
+            <option value="Am → F → C → G">21. Am → F → C → G («Лесник»)</option>
+            <option value="Em → C → G → D">22. Em → C → G → D («Прыгну со скалы»)</option>
+            <option value="Am → C → G → E">23. Am → C → G → E («Дурак и молния»)</option>
+            <option value="Am → F → Dm → E">24. Am → F → Dm → E («Кукла колдуна»)</option>
+            <option value="Em → C → Am → H7">25. Em → C → Am → H7 («Проклятый старый дом»)</option>
+            <option value="Dm → B → C → A7">26. Dm → B → C → A7 («Камнем по голове»)</option>
+            <option value="Am → G → F → E">27. Am → G → F → E (испанский / панк-ход)</option>
+            <option value="Hm → G → D → A">28. Hm → G → D → A (балладный квадрат с баррэ)</option>
+            <option value="Cm → G# → D# → B">29. Cm → G# → D# → B (тяжёлое сплошное баррэ)</option>
+            <option value="Am → Fmaj7 → Dm → E7">30. Am → Fmaj7 → Dm → E7 (для перебора)</option>
+          </optgroup>
+        </select>
+
+        <select id="trainerDurationSelect" style="flex:1; min-width: 110px; background:#1c1c22; color:#69f0ae; border:1px solid #3a3a42; padding:9px 10px; border-radius:6px; font-size:0.95em; font-weight:bold; cursor:pointer;">
+          <option value="30">⏱ 30 сек</option>
+          <option value="60" selected>⏱ 60 сек</option>
+          <option value="90">⏱ 90 сек</option>
+          <option value="120">⏱ 120 сек</option>
+        </select>
+      </div>
+
+      <div id="trainerPairLabel" style="font-size:1.4em; font-weight:bold; color:#ff8a80; text-align:center; background:#19191f; padding:10px; border-radius:6px; margin-bottom:14px; border:1px dashed #333;">Am ↔ C</div>
+
+      <div style="display:flex; justify-content:space-around; align-items:center; background:#1b1b20; padding:14px; border-radius:8px; margin-bottom:14px;">
+        <div style="text-align:center;">
+          <div style="font-size:0.8em; color:#9e9e9e;">Осталось времени</div>
+          <div id="trainerTimerDisplay" style="font-size:2.1em; font-weight:bold; color:#69f0ae; font-variant-numeric:tabular-nums;">60 с</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.8em; color:#9e9e9e;">Сделано повторов</div>
+          <div id="trainerCountDisplay" style="font-size:2.1em; font-weight:bold; color:#ffffff; font-variant-numeric:tabular-nums;">0</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button id="trainerStartBtn" class="metro-start-btn" style="flex:1; margin-top:0;">▶ Старт</button>
+        <button id="trainerPlusBtn" class="settings-btn" style="flex:1; padding:11px; border-color:#69f0ae; color:#69f0ae;" disabled>+1 повтор (или Пробел)</button>
+        <button id="trainerResetBtn" class="mini-action-btn" style="padding:0 14px;" title="Сбросить">↺</button>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <p>Панки, хой! <a href="index.html" class="back-link">Вернуться на главную</a></p>
   </footer>
 
-    <script>
+  <!-- Атмосферный фон со звуковыми волнами, гитарным грифом и искрами -->
+  <div id="guitarEmbersBg" class="embers-bg">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <path fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.16" d="M0,650 Q360,550 720,650 T1440,650 M0,690 Q360,590 720,690 T1440,690 M0,730 Q360,630 720,730 T1440,730"/>
+      <path fill="#1c1610" d="M1240,800 L1275,420 L1260,360 L1295,350 L1330,360 L1315,420 L1350,800 Z"/>
+    </svg>
+  </div>
+
+  <script>
+    // 1. Отрисовка золотых искр на фоне
+    const gBg = document.getElementById('guitarEmbersBg');
+    if (gBg) {
+      for (let i = 0; i < 22; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'ember-dot';
+        const size = (Math.random() * 3.5 + 2).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${(Math.random() * 8 + 7).toFixed(1)}s`;
+        dot.style.animationDelay = `${(Math.random() * 10).toFixed(1)}s`;
+        gBg.appendChild(dot);
+      }
+    }
+
+    // 2. Отрисовка SVG-схем всех базовых и продвинутых аккордов
     const basicChords = [
       { name: "Am", desc: "Ля-минор",         frets: "x02210", fingers: "002310" },
       { name: "A",  desc: "Ля-мажор",         frets: "x02220", fingers: "001230" },
@@ -773,20 +814,15 @@ E|-------------------------|-------------------------|</pre>
 
         const card = document.createElement('div');
         card.className = 'chord-card';
-        card.innerHTML = `
-          <div class="chord-name">${ch.name}</div>
-          <div class="chord-desc">${ch.desc}</div>
-          ${svg}
-        `;
+        card.innerHTML = `<div class="chord-name">${ch.name}</div><div class="chord-desc">${ch.desc}</div>${svg}`;
         container.appendChild(card);
       });
     }
 
     renderChordList(basicChords, 'chordsContainer');
     renderChordList(advancedChords, 'advancedChordsContainer');
-    // ==========================================
-    // ЗВУКОВОЙ МЕТРОНОМ И ТЮНЕР (Web Audio API)
-    // ==========================================
+
+    // 3. Звуковой метроном и тюнер
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -796,11 +832,12 @@ E|-------------------------|-------------------------|</pre>
       return audioCtx;
     }
 
-    // Логика метронома
     const bpmSlider = document.getElementById('bpmSlider');
     const bpmValue = document.getElementById('bpmValue');
     const metroLed = document.getElementById('metroLed');
     const metroToggleBtn = document.getElementById('metroToggleBtn');
+    const songTempoSelect = document.getElementById('songTempoSelect');
+    const tapTempoBtn = document.getElementById('tapTempoBtn');
     let metroTimer = null;
     let beatStep = 0;
 
@@ -846,12 +883,6 @@ E|-------------------------|-------------------------|</pre>
       metroToggleBtn.classList.remove('running');
     }
 
-    bpmSlider.addEventListener('input', () => {
-      bpmValue.textContent = bpmSlider.value;
-      if (metroTimer) startMetronome();
-    });
-
-          const songTempoSelect = document.getElementById('songTempoSelect');
     if (songTempoSelect) {
       songTempoSelect.addEventListener('change', () => {
         if (!songTempoSelect.value) return;
@@ -871,9 +902,28 @@ E|-------------------------|-------------------------|</pre>
       metroTimer ? stopMetronome() : startMetronome();
     });
 
+    let tapTimes = [];
+    if (tapTempoBtn) {
+      tapTempoBtn.addEventListener('click', () => {
+        const now = Date.now();
+        if (tapTimes.length > 0 && now - tapTimes[tapTimes.length - 1] > 2000) tapTimes = [];
+        tapTimes.push(now);
+        if (tapTimes.length > 5) tapTimes.shift();
 
+        if (tapTimes.length >= 2) {
+          let intervals = 0;
+          for (let i = 1; i < tapTimes.length; i++) intervals += tapTimes[i] - tapTimes[i - 1];
+          const avgMs = intervals / (tapTimes.length - 1);
+          const calcBpm = Math.min(220, Math.max(50, Math.round(60000 / avgMs)));
+          bpmSlider.value = calcBpm;
+          bpmValue.textContent = calcBpm;
+          if (songTempoSelect) songTempoSelect.value = '';
+          if (metroTimer) startMetronome();
+        }
+      });
+    }
 
-    // Логика 6-струнного тюнера-камертона
+    // Тюнер
     const tunerStatus = document.getElementById('tunerStatus');
     let activeOsc = null;
 
@@ -889,8 +939,6 @@ E|-------------------------|-------------------------|</pre>
         const freq = parseFloat(btn.dataset.freq);
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-
-        // Смешиваем треугольную волну для мягкого «гитарного» тембра
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
         gain.gain.setValueAtTime(0.4, ctx.currentTime);
@@ -912,14 +960,91 @@ E|-------------------------|-------------------------|</pre>
       });
     });
 
+    // 4. Тренажёр смены аккордов
+    const pairSelect = document.getElementById('chordPairSelect');
+    const durationSelect = document.getElementById('trainerDurationSelect');
+    const pairLabel = document.getElementById('trainerPairLabel');
+    const timerDisplay = document.getElementById('trainerTimerDisplay');
+    const countDisplay = document.getElementById('trainerCountDisplay');
+    const trainerStartBtn = document.getElementById('trainerStartBtn');
+    const trainerPlusBtn = document.getElementById('trainerPlusBtn');
+    const trainerResetBtn = document.getElementById('trainerResetBtn');
+
+    let trainerTimeLeft = 60;
+    let trainerCount = 0;
+    let trainerInterval = null;
+
+    if (pairSelect) {
+      pairSelect.addEventListener('change', () => {
+        pairLabel.textContent = pairSelect.value;
+      });
+    }
+
+    if (durationSelect) {
+      durationSelect.addEventListener('change', () => {
+        if (!trainerInterval) {
+          trainerTimeLeft = parseInt(durationSelect.value, 10);
+          timerDisplay.textContent = `${trainerTimeLeft} с`;
+        }
+      });
+    }
+
+    function stopTrainer(finished = false) {
+      if (trainerInterval) {
+        clearInterval(trainerInterval);
+        trainerInterval = null;
+      }
+      trainerPlusBtn.disabled = true;
+      trainerStartBtn.disabled = false;
+      durationSelect.disabled = false;
+      trainerStartBtn.textContent = finished ? '🔁 Повторить' : '▶ Старт';
+      if (finished) playClick(true);
+    }
+
+    function incrementTrainer() {
+      if (!trainerInterval) return;
+      trainerCount++;
+      countDisplay.textContent = trainerCount;
+    }
+
+    if (trainerStartBtn) {
+      trainerStartBtn.addEventListener('click', () => {
+        trainerTimeLeft = parseInt(durationSelect.value, 10);
+        trainerCount = 0;
+        timerDisplay.textContent = `${trainerTimeLeft} с`;
+        timerDisplay.style.color = '#69f0ae';
+        countDisplay.textContent = '0';
+
+        trainerStartBtn.disabled = true;
+        durationSelect.disabled = true;
+        trainerPlusBtn.disabled = false;
+
+        trainerInterval = setInterval(() => {
+          trainerTimeLeft--;
+          timerDisplay.textContent = `${trainerTimeLeft} с`;
+          if (trainerTimeLeft <= 10) timerDisplay.style.color = '#ff5252';
+          if (trainerTimeLeft <= 0) stopTrainer(true);
+        }, 1000);
+      });
+
+      trainerPlusBtn.addEventListener('click', incrementTrainer);
+
+      trainerResetBtn.addEventListener('click', () => {
+        stopTrainer(false);
+        trainerTimeLeft = parseInt(durationSelect.value, 10);
+        trainerCount = 0;
+        timerDisplay.textContent = `${trainerTimeLeft} с`;
+        timerDisplay.style.color = '#69f0ae';
+        countDisplay.textContent = '0';
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && trainerInterval) {
+          e.preventDefault();
+          incrementTrainer();
+        }
+      });
+    }
   </script>
-<div id="guitarEmbersBg" class="embers-bg">
-  <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
-    <path fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.16" d="M0,650 Q360,550 720,650 T1440,650 M0,690 Q360,590 720,690 T1440,690 M0,730 Q360,630 720,730 T1440,730"/>
-    <path fill="#1c1610" d="M1240,800 L1275,420 L1260,360 L1295,350 L1330,360 L1315,420 L1350,800 Z"/>
-  </svg>
-</div>
-
-
 </body>
 </html>
