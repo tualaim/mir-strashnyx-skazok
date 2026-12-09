@@ -1010,9 +1010,19 @@ document.addEventListener('DOMContentLoaded', () => {
       audio.currentTime = Math.max(0, audio.currentTime - 5);
     }
   });
-  // 11. Атмосферный задний фон с парящими искрами
+   // 11. Атмосферный задний фон с ночным лесом, луной и искрами
   const embersContainer = document.createElement('div');
   embersContainer.className = 'embers-bg';
+
+  embersContainer.innerHTML = `
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <circle cx="1180" cy="145" r="56" fill="#ff5252" opacity="0.22"/>
+      <circle cx="1180" cy="145" r="45" fill="#ffcdd2" opacity="0.3"/>
+      <path fill="#18181f" d="M0,800 L0,580 L35,490 L60,570 L95,440 L130,575 L170,480 L205,580 L250,420 L295,570 L340,495 L380,585 L430,450 L475,575 L520,500 L560,590 L615,430 L660,575 L710,490 L755,580 L810,440 L860,575 L910,505 L955,585 L1010,425 L1060,570 L1110,485 L1155,580 L1210,435 L1265,575 L1315,495 L1360,580 L1405,460 L1440,570 L1440,800 Z"/>
+      <path fill="#0d0d11" d="M0,800 L0,650 L45,550 L85,655 L135,510 L185,650 L235,560 L280,660 L335,500 L390,655 L445,570 L495,665 L550,525 L605,655 L660,565 L715,660 L770,515 L825,655 L885,575 L940,665 L995,510 L1050,655 L1110,560 L1165,660 L1225,520 L1280,655 L1340,570 L1395,660 L1440,580 L1440,800 Z"/>
+    </svg>
+  `;
+
   document.body.prepend(embersContainer);
 
   for (let i = 0; i < 28; i++) {
@@ -1026,6 +1036,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ember.style.animationDelay = `${(Math.random() * 10).toFixed(1)}s`;
     embersContainer.appendChild(ember);
   }
+
   // 12. Синхронизация плеера при переходе между страницами сайта
   audio.addEventListener('timeupdate', () => {
     if (audio.src && !audio.paused && modalTitle.textContent) {

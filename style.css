@@ -1291,3 +1291,135 @@ h1 {
   .showcase-top { flex-direction: column; align-items: stretch; }
   .showcase-actions button { flex: 1; }
 }
+/* ==========================================
+   ПЕРСОНАЛЬНЫЕ ЗАДНИЕ ФОНЫ С SVG-СИЛУЭТАМИ
+   ========================================== */
+
+/* 1. Северный Флот — штормовые волны и силуэт корабля */
+body.theme-flot .embers-bg {
+  background-color: #070b12;
+  background-image: 
+    radial-gradient(circle at 80% 16%, rgba(56, 189, 248, 0.25) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='1150' cy='130' r='36' fill='%23bae6fd' opacity='0.22'/%3E%3Cpath fill='%23101c2c' d='M960,560 L1060,560 L1045,595 L975,595 Z M1005,470 L1010,470 L1010,560 L1005,560 Z M1010,475 L1045,515 L1010,545 Z M1005,485 L975,525 L1005,545 Z'/%3E%3Cpath fill='%230d1724' d='M0,630 Q180,580 360,630 T720,630 T1080,630 T1440,630 L1440,800 L0,800 Z'/%3E%3Cpath fill='%23080e17' d='M0,680 Q240,630 480,680 T960,680 T1440,680 L1440,800 L0,800 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center bottom;
+}
+body.theme-flot .ember-dot {
+  background: radial-gradient(circle, #e0f2fe 0%, #38bdf8 60%, transparent 100%);
+  box-shadow: 0 0 8px #38bdf8, 0 0 14px #7dd3fc;
+}
+
+/* 2. КняZz — сказочный замок на скале и летучие мыши */
+body.theme-knyazz .embers-bg {
+  background-color: #080d0b;
+  background-image: 
+    radial-gradient(circle at 22% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='310' cy='150' r='48' fill='%23d8b4fe' opacity='0.2'/%3E%3Cpath fill='%23121c18' d='M0,800 L0,650 L140,620 L210,510 L230,510 L230,430 L245,390 L260,430 L260,510 L290,510 L290,450 L305,410 L320,450 L320,510 L360,530 L430,640 L650,690 L980,670 L1250,620 L1440,660 L1440,800 Z'/%3E%3Cpath fill='%230a100e' d='M0,800 L0,710 L480,690 L960,720 L1440,680 L1440,800 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center bottom;
+}
+body.theme-knyazz .ember-dot {
+  background: radial-gradient(circle, #fef08a 0%, #34d399 60%, transparent 100%);
+  box-shadow: 0 0 8px #34d399, 0 0 14px #a7f3d0;
+}
+
+/* 3. Сказки Чёрного Города — готические шпили и старый город */
+body.theme-skazki .embers-bg {
+  background-color: #0c070e;
+  background-image: 
+    radial-gradient(circle at 80% 18%, rgba(217, 70, 239, 0.24) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='1160' cy='140' r='45' fill='%23f5d0fe' opacity='0.22'/%3E%3Cpath fill='%2319101e' d='M0,800 L0,640 L80,640 L80,560 L105,500 L130,560 L130,640 L240,640 L240,590 L310,590 L310,640 L1020,640 L1020,540 L1040,460 L1060,540 L1060,640 L1110,640 L1110,490 L1140,390 L1170,490 L1170,640 L1220,640 L1220,540 L1240,460 L1260,540 L1260,640 L1440,640 L1440,800 Z'/%3E%3Cpath fill='%230e0912' d='M0,800 L0,700 L1440,700 L1440,800 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center bottom;
+}
+body.theme-skazki .ember-dot {
+  background: radial-gradient(circle, #f5d0fe 0%, #e879f9 60%, transparent 100%);
+  box-shadow: 0 0 8px #d946ef, 0 0 14px #f0abfc;
+}
+
+/* 4. Nagart — мрачные горные пики и руины башни */
+body.theme-nagart .embers-bg {
+  background-color: #0e0a07;
+  background-image: 
+    radial-gradient(circle at 25% 15%, rgba(245, 158, 11, 0.24) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='340' cy='130' r='44' fill='%23fde68a' opacity='0.22'/%3E%3Cpath fill='%231c140e' d='M0,800 L0,620 L180,460 L340,590 L520,430 L720,610 L920,470 L1120,600 L1300,450 L1440,580 L1440,800 Z'/%3E%3Cpath fill='%23110c08' d='M0,800 L0,680 L280,560 L580,690 L880,550 L1180,680 L1440,590 L1440,800 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center bottom;
+}
+body.theme-nagart .ember-dot {
+  background: radial-gradient(circle, #fef3c7 0%, #f59e0b 60%, transparent 100%);
+  box-shadow: 0 0 8px #f59e0b, 0 0 14px #fcd34d;
+}
+
+/* 5. Кукрыниксы — крыши ночного Петербурга и шпиль */
+body.theme-kukry .embers-bg {
+  background-color: #090b0f;
+  background-image: 
+    radial-gradient(circle at 75% 15%, rgba(148, 163, 184, 0.22) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='1080' cy='135' r='42' fill='%23e2e8f0' opacity='0.22'/%3E%3Cpath fill='%23131720' d='M0,800 L0,620 L160,620 L160,570 L280,570 L280,630 L460,630 L460,590 L580,590 L580,640 L940,640 L940,580 L1020,580 L1035,520 L1045,380 L1055,520 L1070,580 L1180,580 L1180,625 L1340,625 L1340,585 L1440,585 L1440,800 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center bottom;
+}
+body.theme-kukry .ember-dot {
+  background: radial-gradient(circle, #f8fafc 0%, #94a3b8 60%, transparent 100%);
+  box-shadow: 0 0 8px #94a3b8, 0 0 14px #cbd5e1;
+}
+
+/* 6. Гайд по гитаре — звуковые волны и гриф гитары */
+body.theme-guitar .embers-bg {
+  background-color: #0e0b08;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.22) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='none' stroke='%23f59e0b' stroke-width='2' opacity='0.14' d='M0,650 Q360,550 720,650 T1440,650 M0,690 Q360,590 720,690 T1440,690 M0,730 Q360,630 720,730 T1440,730'/%3E%3Cpath fill='%231a140f' d='M1240,800 L1275,420 L1260,360 L1295,350 L1330,360 L1315,420 L1350,800 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center bottom;
+}
+body.theme-guitar .ember-dot {
+  background: radial-gradient(circle, #fef08a 0%, #fb923c 60%, transparent 100%);
+  box-shadow: 0 0 8px #fb923c, 0 0 14px #fed7aa;
+}
+/* 7. Главная страница (index.html) — Замок сказок, лес, луна и летучие мыши */
+/* ==========================================
+   ИСПРАВЛЕНИЕ ВСЕХ ФОНОВ И SVG-СИЛУЭТОВ
+   ========================================== */
+body {
+  position: relative;
+  z-index: 1;
+  background-color: #09090d !important;
+  background-image: none !important;
+}
+
+.embers-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0 !important;
+  overflow: hidden;
+}
+
+.embers-bg svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Поднимаем весь контент поверх фонового слоя */
+nav, header, main, footer, .members-box, .bands-grid, .quote-scroll-box, .progress-archive-box, .random-bar, .search-bar-box, .years-nav-bar, .main-showcase-box, .guide-section {
+  position: relative;
+  z-index: 2;
+}
+
+/* Цветовые подсветки для каждой темы */
+body .embers-bg { background: radial-gradient(circle at 82% 18%, rgba(255, 82, 82, 0.22) 0%, transparent 55%), radial-gradient(ellipse at 50% 100%, rgba(183, 28, 28, 0.25) 0%, transparent 60%), #0a0a0e; }
+body.theme-main .embers-bg { background: radial-gradient(circle at 50% 18%, rgba(255, 82, 82, 0.24) 0%, transparent 60%), radial-gradient(ellipse at 50% 100%, rgba(183, 28, 28, 0.25) 0%, transparent 60%), #09090d; }
+body.theme-flot .embers-bg { background: radial-gradient(circle at 80% 16%, rgba(56, 189, 248, 0.25) 0%, transparent 55%), #070b12; }
+body.theme-knyazz .embers-bg { background: radial-gradient(circle at 22% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 50%), #080d0b; }
+body.theme-skazki .embers-bg { background: radial-gradient(circle at 80% 18%, rgba(217, 70, 239, 0.24) 0%, transparent 50%), #0c070e; }
+body.theme-nagart .embers-bg { background: radial-gradient(circle at 25% 15%, rgba(245, 158, 11, 0.24) 0%, transparent 50%), #0e0a07; }
+body.theme-kukry .embers-bg { background: radial-gradient(circle at 75% 15%, rgba(148, 163, 184, 0.22) 0%, transparent 55%), #090b0f; }
+body.theme-guitar .embers-bg { background: radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.22) 0%, transparent 55%), #0e0b08; }

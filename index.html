@@ -110,7 +110,8 @@
 }
   </style>
 </head>
-<body>
+<body class="theme-main">
+
 
   <header>
     <h1>Мир Страшных Сказок</h1>
@@ -208,7 +209,18 @@
     }
   </style>
   <!-- Атмосферный фон с луной, лесом и искрами -->
-  <div id="mainEmbersBg" class="embers-bg"></div>
+
+    <div id="mainEmbersBg" class="embers-bg">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+      <circle cx="720" cy="155" r="54" fill="#ff8a80" opacity="0.2"/>
+      <circle cx="720" cy="155" r="44" fill="#ffcdd2" opacity="0.26"/>
+      <path fill="none" stroke="#ff8a80" stroke-width="2.5" opacity="0.4" d="M650,135 Q660,125 670,135 Q680,125 690,135 M765,115 Q773,107 781,115 Q789,107 797,115 M615,175 Q622,168 629,175 Q636,168 643,175"/>
+      <path fill="#15141c" d="M0,800 L0,610 L70,580 L110,470 L125,470 L125,390 L140,350 L155,390 L155,470 L185,470 L185,420 L200,380 L215,420 L215,470 L255,495 L320,620 L480,670 L660,685 L840,665 L960,610 L1010,500 L1055,615 L1105,475 L1155,610 L1205,515 L1255,615 L1310,485 L1365,610 L1410,530 L1440,610 L1440,800 Z"/>
+      <path fill="#0b0b0f" d="M0,800 L0,680 L380,660 L720,700 L1080,660 L1440,685 L1440,800 Z"/>
+    </svg>
+  </div>
+
+
 
   <!-- Подключаем базу песен КиШа -->
   <script src="songs-kish.js"></script>
@@ -479,7 +491,16 @@
     });
   </script>
   <!-- Атмосферный фон с луной, лесом и искрами -->
-  <div id="mainEmbersBg" class="embers-bg"></div>
+ <div id="mainEmbersBg" class="embers-bg">
+  <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+    <circle cx="720" cy="155" r="54" fill="#ff8a80" opacity="0.2"/>
+    <circle cx="720" cy="155" r="44" fill="#ffcdd2" opacity="0.26"/>
+    <path fill="none" stroke="#ff8a80" stroke-width="2.5" opacity="0.4" d="M650,135 Q660,125 670,135 Q680,125 690,135 M765,115 Q773,107 781,115 Q789,107 797,115 M615,175 Q622,168 629,175 Q636,168 643,175"/>
+    <path fill="#15141c" d="M0,800 L0,610 L70,580 L110,470 L125,470 L125,390 L140,350 L155,390 L155,470 L185,470 L185,420 L200,380 L215,420 L215,470 L255,495 L320,620 L480,670 L660,685 L840,665 L960,610 L1010,500 L1055,615 L1105,475 L1155,610 L1205,515 L1255,615 L1310,485 L1365,610 L1410,530 L1440,610 L1440,800 Z"/>
+    <path fill="#0b0b0f" d="M0,800 L0,680 L380,660 L720,700 L1080,660 L1440,685 L1440,800 Z"/>
+  </svg>
+</div>
+
 
   <!-- Бесшовное окно для открытия разделов без прерывания музыки -->
   <iframe id="pageViewerFrame" name="pageViewerFrame"></iframe>
