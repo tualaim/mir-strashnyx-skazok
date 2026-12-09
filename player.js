@@ -502,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   function startGroupRandomWithFilter() {
-    basePlaylist = buildPlaylist(null, true, true);
+    basePlaylist = buildPlaylist(null, false, true);
     if (basePlaylist.length === 0) {
       alert('Среди выбранных альбомов и песен нет готовых треков!');
       return;
@@ -579,9 +579,13 @@ document.addEventListener('DOMContentLoaded', () => {
   nextTrackBtn.addEventListener('click', () => openSongFromQueue(currentIndex + 1));
   audio.addEventListener('ended', () => openSongFromQueue(currentIndex + 1));
 
-  audio.addEventListener('play', () => {
+    audio.addEventListener('play', () => {
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'INNER_AUDIO_PLAY' }, '*');
+    }
     playPauseBtn.textContent = '⏸';
     miniPlayBtn.textContent = '⏸';
+
     miniTitle.textContent = modalTitle.textContent;
     if (modalCover.src && modalCover.style.display !== 'none') {
       miniCover.src = modalCover.src;
@@ -1037,32 +1041,26 @@ document.addEventListener('DOMContentLoaded', () => {
     embersContainer.appendChild(ember);
   }
 
-  // 12. Синхронизация плеера при переходе между страницами сайта
-  audio.addEventListener('timeupdate', () => {
-    if (audio.src && !audio.paused && modalTitle.textContent) {
-      localStorage.setItem('active_music_state', JSON.stringify({
-        band: pageBandName,
-        title: modalTitle.textContent.trim(),
-        time: audio.currentTime,
-        isPlaying: true
-      }));
-    }
-  });
-
-  document.getElementById('miniStopBtn').addEventListener('click', () => {
-    localStorage.removeItem('active_music_state');
-  });
-
-  const savedTrackState = JSON.parse(localStorage.getItem('active_music_state') || 'null');
-  if (savedTrackState && savedTrackState.title && savedTrackState.isPlaying) {
-    basePlaylist = buildPlaylist(null, false, false);
-    const foundIdx = basePlaylist.findIndex(t => t.title === savedTrackState.title);
-    if (foundIdx !== -1) {
-      playQueue = [...basePlaylist];
-      miniPlayer.style.display = 'flex';
-      openSongFromQueue(foundIdx);
-      audio.currentTime = savedTrackState.time || 0;
-    }
+ 
+    // Если страница открыта внутри главной (через фрейм), сообщаем ей о возврате и передаём трек
+   if (window.parent !== window) {
+    document.addEventListener('click', (e) => {
+      const backLink = e.target.closest('a[href="index.html"]');
+      if (backLink) {
+        e.preventDefault();
+        // Берём название из большого или из мини-плеера
+        const activeTitle = (modalTitle && modalTitle.textContent.trim())
+          || (miniTitle && miniTitle.textContent.trim())
+          || '';
+        window.parent.postMessage({
+          type: 'CLOSE_SECTION_FRAME',
+          trackName: audio && audio.src ? activeTitle : '',
+          isPlaying: audio ? !audio.paused : false,
+          currentTime: audio ? audio.currentTime : 0
+        }, '*');
+        if (audio) audio.pause();
+      }
+    });
   }
 
 });

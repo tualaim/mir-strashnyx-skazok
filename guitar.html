@@ -1045,6 +1045,23 @@ E|-------------------------|-------------------------|</pre>
         }
       });
     }
+  // Если страница открыта внутри главной (через фрейм), сообщаем ей о возврате и передаём трек
+  if (window.parent !== window) {
+    document.addEventListener('click', (e) => {
+      const backLink = e.target.closest('a[href="index.html"]');
+      if (backLink) {
+        e.preventDefault();
+        window.parent.postMessage({
+          type: 'CLOSE_SECTION_FRAME',
+          trackName: modalTitle ? modalTitle.textContent.trim() : '',
+          isPlaying: audio ? !audio.paused : false,
+          currentTime: audio ? audio.currentTime : 0
+        }, '*');
+        if (audio) audio.pause();
+      }
+    });
+  }
+
   </script>
 </body>
 </html>
