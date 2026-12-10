@@ -1504,32 +1504,73 @@ body.theme-guitar .embers-bg { background: radial-gradient(circle at 50% 0%, rgb
   cursor: pointer;
 }
 /* ==========================================
-   3-УРОВНЕВОЕ ДЕРЕВО НАСТРОЕК НА ГЛАВНОЙ (ГРУППА -> АЛЬБОМ -> ПЕСНЯ)
+   РОВНОЕ 3-УРОВНЕВОЕ ДЕРЕВО НАСТРОЕК НА ГЛАВНОЙ
    ========================================== */
+#mainFilterModal .modal-window {
+  max-width: 660px;
+}
+
+#mainFilterList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 8px;
+}
+
 .tree-band-card {
   background-color: #16161a;
   border: 1px solid #333;
   border-left: 4px solid #ff5252;
   border-radius: 8px;
-  margin-bottom: 10px;
-  overflow: visible;
   flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.tree-band-header {
+.tree-band-header,
+.tree-album-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
+  gap: 12px;
+  padding: 11px 14px;
+}
+
+.tree-band-header {
   background-color: rgba(255, 82, 82, 0.08);
   font-weight: bold;
   font-size: 1.05em;
   color: #ffffff;
 }
 
+.tree-band-header .filter-album-left,
+.tree-album-header .filter-album-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.tree-band-header input[type="checkbox"],
+.tree-album-header input[type="checkbox"],
+.tree-songs-body input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.tree-band-header .expand-btn,
+.tree-album-header .expand-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .tree-albums-body {
   display: none;
-  padding: 10px 12px 12px 24px;
+  padding: 10px 12px 12px 18px;
   border-top: 1px solid #2a2a30;
   flex-direction: column;
   gap: 8px;
@@ -1543,36 +1584,43 @@ body.theme-guitar .embers-bg { background: radial-gradient(circle at 50% 0%, rgb
   background-color: #1c1c21;
   border: 1px solid #2e2e34;
   border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .tree-album-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  font-size: 0.95em;
+  padding: 9px 12px;
+  font-size: 0.94em;
   color: #e0e0e0;
 }
 
 .tree-songs-body {
   display: none;
-  padding: 8px 12px 10px 30px;
+  padding: 8px 12px 10px 26px;
   border-top: 1px solid #28282e;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .tree-songs-body.open {
   display: flex;
 }
 
+.tree-songs-body .filter-song-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.3;
+}
+
 .tree-badge-soon {
   font-size: 0.78em;
   color: #888888;
   background: #222226;
-  padding: 2px 8px;
+  padding: 3px 8px;
   border-radius: 4px;
+  flex-shrink: 0;
 }
+
 /* ==========================================
    ВОЗВРАЩАЕМ НУМЕРАЦИЮ ПЕСЕН В АЛЬБОМАХ
    ========================================== */
