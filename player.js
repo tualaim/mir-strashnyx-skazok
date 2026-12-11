@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+ if (window.playerInitialized) return;
+  window.playerInitialized = true;
   const pageBandName = document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : '';
 
   function getCleanSongTitle(li) {
@@ -8,8 +10,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 1. Панель рандомайзера + Избранное + Свиток цитат под шапкой
   const header = document.querySelector('header');
-  if (header && document.querySelector('.album')) {
-    const kishQuotes = [
+   if (header && document.querySelector('.album')) {
+    const flotQuotes = [
+      { text: "«Мы не пытаемся копировать прошлое — мы берём весь наш опыт и двигаемся вперёд, в открытое море».", author: "Александр «Ренегат» Леонтьев" },
+      { text: "«Название „Северный Флот“ родилось из нашей старой песни — в нём есть дух братства, шторма и движения только вперёд».", author: "Факт из истории группы" },
+      { text: "«Дебютный альбом „Всё внутри“ стал для нас точкой отсчёта новой истории, где каждый вложил душу в каждую ноту».", author: "Яков Цвиркунов" },
+      { text: "«Живой концерт — это честный разговор со слушателем без фонограмм и фальши».", author: "Александр «Ренегат» Леонтьев" },
+      { text: "«Мы любим тяжёлый плотный звук, но мелодия и смысл текста всегда остаются на первом месте».", author: "Павел Сажинов" }
+    ];
+
+    const activeQuotes = pageBandName.includes('Северный Флот') ? flotQuotes : [
+
   { text: "«Мы не просто играем музыку — мы ставим страшные сказки, в которых каждый сам решает, на чей он стороне».", author: "Михаил «Горшок» Горшенёв" },
   { text: "«В наших песнях нет бытовухи. Если уж рассказывать историю, то такую, чтобы мурашки по спине бежали!»", author: "Андрей «Князь» Князев" },
   { text: "«Панк-рок — это не грязь и не разрушение, это внутренняя свобода и честность перед самим собой».", author: "Михаил «Горшок» Горшенёв" },
@@ -113,7 +124,8 @@ document.addEventListener('DOMContentLoaded', () => {
 ];
 
     
-    const startQuote = kishQuotes[Math.floor(Math.random() * kishQuotes.length)];
+       
+    const startQuote = activeQuotes[Math.floor(Math.random() * activeQuotes.length)];
 
     header.insertAdjacentHTML('afterend', `
       <div class="quote-scroll-box">
@@ -123,7 +135,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <button id="nextQuoteBtn" class="next-quote-btn">📜 Ещё цитата</button>
       </div>
-
 
       <div class="random-bar">
         <button id="groupRandomBtn" class="random-btn">🎲 Случайная песня группы</button>
@@ -136,17 +147,18 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `);
 
-    let lastQuoteIdx = kishQuotes.indexOf(startQuote);
+    let lastQuoteIdx = activeQuotes.indexOf(startQuote);
     document.getElementById('nextQuoteBtn').addEventListener('click', () => {
       let nextIdx;
       do {
-        nextIdx = Math.floor(Math.random() * kishQuotes.length);
-      } while (nextIdx === lastQuoteIdx && kishQuotes.length > 1);
+        nextIdx = Math.floor(Math.random() * activeQuotes.length);
+      } while (nextIdx === lastQuoteIdx && activeQuotes.length > 1);
       lastQuoteIdx = nextIdx;
-      document.getElementById('quoteText').textContent = kishQuotes[nextIdx].text;
-      document.getElementById('quoteAuthor').textContent = `— ${kishQuotes[nextIdx].author}`;
+      document.getElementById('quoteText').textContent = activeQuotes[nextIdx].text;
+      document.getElementById('quoteAuthor').textContent = `— ${activeQuotes[nextIdx].author}`;
     });
   }
+
 
   // 2. Добавляем кнопки под обложкой каждого альбома
   document.querySelectorAll('.album').forEach((albumEl, albumIdx) => {
@@ -941,25 +953,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wrap.appendChild(disc);
   });
 
-  const quoteBox = document.querySelector('.quote-scroll-box');
-  if (quoteBox) {
-    const totalSongs = document.querySelectorAll('.album ol li').length;
-    const readySongs = buildPlaylist(null, true, false).length;
-    const percent = totalSongs > 0 ? Math.round((readySongs / totalSongs) * 100) : 0;
-
-    quoteBox.insertAdjacentHTML('afterend', `
-      <div class="progress-archive-box">
-        <div class="progress-archive-header">
-          <span>📀 Наполнение архива: <strong>${readySongs} из ${totalSongs}</strong> песен с аудио</span>
-          <span>${percent}%</span>
-        </div>
-        <div class="progress-archive-bar">
-          <div class="progress-archive-fill" style="width: ${percent}%;"></div>
-        </div>
-      </div>
-    `);
-  }
-
+  
   // 9. Быстрая навигация по годам альбомов
   const searchBox = document.querySelector('.search-bar-box');
   if (searchBox) {

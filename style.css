@@ -364,13 +364,19 @@ footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1p
 .album-2006 .year, .album-2006 .album-tracks li:hover { color: #f48fb1; }
 .album-2006 .album-random-btn { background-color: #880e4f; color: #fff; border-color: #ad1457; }
 
-/* 9. Тень клоуна (2008) — Цирковой неоново-лимонный и чёрный */
+/* 9. Тень клоуна (2008) — Рыже-медный, золотая охра и тёмная сепия */
 .album-2008 {
-  border-left-color: #afb42b;
-  background: linear-gradient(145deg, #212214 0%, #1a1a1a 100%);
+  border-left-color: #C84B25;
+  background: linear-gradient(145deg, #2C1D19 0%, #110D0C 100%);
 }
-.album-2008 .year, .album-2008 .album-tracks li:hover { color: #dce775; }
-.album-2008 .album-random-btn { background-color: #827717; color: #fff; border-color: #afb42b; }
+.album-2008 .year, .album-2008 .album-tracks li:hover {
+  color: #E89D3C;
+}
+.album-2008 .album-random-btn {
+  background-color: #9E3317;
+  color: #F4E9D8;
+  border-color: #E89D3C;
+}
 
 /* 10. Театръ демона (2010) — Театральный бронзово-коричневый */
 .album-2010 {
@@ -1641,5 +1647,18 @@ body.theme-guitar .embers-bg { background: radial-gradient(circle at 50% 0%, rgb
   min-width: 24px;
   font-size: 0.9em;
   flex-shrink: 0;
+}
+/* Синглы Северного Флота — дымчатый свет софитов и угольно-графитовый */
+.album-flot-singles {
+  border-left-color: #D4CFC7;
+  background: linear-gradient(145deg, #2A2927 0%, #141313 100%);
+}
+.album-flot-singles .year, .album-flot-singles .album-tracks li:hover {
+  color: #E5E2DC;
+}
+.album-flot-singles .album-random-btn {
+  background-color: #3A3835;
+  color: #F5F3EF;
+  border-color: #A8A39A;
 }
 

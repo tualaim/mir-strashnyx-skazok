@@ -108,6 +108,7 @@
   margin-bottom: 15px;
   background-color: #2a2a2a;
 }
+<link rel="stylesheet" href="style.css">
   </style>
 </head>
 <body class="theme-main">
@@ -131,9 +132,10 @@
 </a>
 
 
-    <a href="severny-flot.html" class="band-card">
-      <div>
-        <h2>Северный Флот</h2>
+       <a href="flot.html" class="band-card">
+      <img src="images/band-flot.jpg" alt="Северный Флот" class="band-photo">
+      <h2>Северный Флот</h2>
+
         <div class="genre">Альтернативный метал • Хард-рок</div>
         <p class="description">Группа, основанная музыкантами «Короля и Шута» во главе с Александром Леонтьевым с мощным современным саундом.</p>
       </div>
@@ -641,6 +643,8 @@
         }
       });
     }
+document.querySelectorAll('a[href="kish.html"], a[href="flot.html"], a[href="guitar.html"]').forEach(link => {
+
   </script>
 </body>
 </html>
