@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мир Страшных Сказок — Дискографии</title><link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
-
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+</svg>">
+  <link rel="stylesheet" href="style.css">
 
   <style>
     body {
@@ -225,13 +229,14 @@
   <!-- Бесшовное окно для открытия разделов -->
   <iframe id="pageViewerFrame"></iframe>
 
-  <!-- Нижний закреплённый мини-плеер -->
+    <!-- Нижний закреплённый мини-плеер -->
   <div id="globalMiniPlayer" class="mini-player" style="z-index: 9999;">
     <div id="globalMiniInfoBtn" class="mini-info" title="Нажмите, чтобы открыть текст песни">
       <img id="globalMiniCover" class="mini-cover" src="images/band-kish.jpg" alt="">
       <div class="mini-text">
         <div id="globalMiniTitle" class="mini-title">Название песни</div>
         <div class="mini-hint">📄 Открыть текст</div>
+        <div class="mini-next-hint">⏭ Далее: <span id="gUpNextTitle">—</span></div>
       </div>
     </div>
 
@@ -244,18 +249,23 @@
       <span id="gDurTime" class="time-label mini-time">0:00</span>
     </div>
 
+    <div class="mini-vol-box">
+      <span class="volume-icon">🔊</span>
+      <input type="range" id="gVolumeSlider" class="slider mini-vol-slider" min="0" max="1" value="1" step="0.05" title="Громкость">
+    </div>
+
     <button id="gStopBtn" class="mini-stop-btn" title="Выключить музыку">✕</button>
   </div>
 
-  <!-- Окно просмотра текста песни на главной (СТРОГО ПОСЛЕ globalMiniPlayer) -->
+  <!-- Окно просмотра текста песни на главной -->
   <div id="mainLyricsModal" class="modal-overlay" style="z-index: 10000;">
     <div class="modal-window">
       <button class="modal-close" id="closeMainLyrics">&times;</button>
       <div class="modal-header-info">
-        <img class="modal-cover" src="images/band-kish.jpg" alt="Обложка">
+        <img id="mainLyricsCover" class="modal-cover" src="images/band-kish.jpg" alt="Обложка">
         <div>
           <h2 id="mainLyricsTitle" class="modal-title">Название песни</h2>
-          <div class="modal-subtitle">Король и Шут</div>
+          <div id="mainLyricsBand" class="modal-subtitle">Король и Шут</div>
         </div>
       </div>
       <div id="mainLyricsText" class="modal-lyrics"></div>
@@ -276,8 +286,16 @@
     }
   </style>
 
+  <!-- Загружаем базу КиШа, сохраняем её, затем загружаем базу Северного Флота и объединяем -->
   <script src="songs-kish.js"></script>
   <script>
+    const kishSongsMap = typeof songsData !== 'undefined' ? { ...songsData } : {};
+  </script>
+  <script src="songs-flot.js"></script>
+  <script>
+    const flotSongsMap = typeof songsData !== 'undefined' ? { ...songsData } : {};
+    const allSongsMap = { ...kishSongsMap, ...flotSongsMap };
+
     // 1. Парящие искры на главной
     const bg = document.getElementById('mainEmbersBg');
     if (bg) {
@@ -296,10 +314,10 @@
 
     // 2. Главная музыкальная витрина
     const mainHeader = document.querySelector('header');
-    if (mainHeader && typeof songsData !== 'undefined') {
-      const readyTitles = Object.keys(songsData).filter(
-        k => songsData[k].lyrics && !songsData[k].lyrics.startsWith('Вставьте текст')
-      );
+    if (mainHeader && Object.keys(allSongsMap).length > 0) {
+      const readyCount = Object.keys(allSongsMap).filter(
+        k => allSongsMap[k].lyrics && !allSongsMap[k].lyrics.startsWith('Вставьте текст')
+      ).length;
 
       mainHeader.insertAdjacentHTML('afterend', `
         <div class="main-showcase-box">
@@ -308,7 +326,7 @@
               <div id="showcaseDisc" class="showcase-disc-icon"></div>
               <div>
                 <h3>Музыкальная витрина архива</h3>
-                <p id="mainNowPlayingText">Готовых треков в базе: <strong>${readyTitles.length}</strong> • Запустите случайную песню или настройте фильтр</p>
+                <p id="mainNowPlayingText">Загружено треков: <strong>${readyCount}</strong> • Запустите случайную песню или настройте фильтр</p>
               </div>
             </div>
             <div class="showcase-actions">
@@ -328,17 +346,22 @@
               <button id="mainDeselectAllBtn" class="mini-action-btn">Снять все</button>
             </div>
             <div id="mainFilterList" class="filter-list"></div>
+<label class="shuffle-label" style="display:flex; align-items:center; gap:8px; margin-bottom:14px; cursor:pointer; color:#e0e0e0; font-size:0.95em;">
+  <input type="checkbox" id="mainShuffleMode" checked style="accent-color:#ff5252; width:16px; height:16px;">
+  Перемешивать дальше (случайный порядок очереди)
+</label>
+
             <button id="mainApplyFilterBtn" class="random-btn" style="width:100%;">🎲 Запустить с этими настройками</button>
           </div>
         </div>
 
         <audio id="mainQuickAudio"></audio>
       `);
-
       const qAudio = document.getElementById('mainQuickAudio');
       const qText = document.getElementById('mainNowPlayingText');
       const discIcon = document.getElementById('showcaseDisc');
       const gPlayer = document.getElementById('globalMiniPlayer');
+      const gCover = document.getElementById('globalMiniCover');
       const gTitle = document.getElementById('globalMiniTitle');
       const gPlayBtn = document.getElementById('gPlayBtn');
       const gSeek = document.getElementById('gSeekSlider');
@@ -346,9 +369,13 @@
       const gDur = document.getElementById('gDurTime');
       const filterModal = document.getElementById('mainFilterModal');
       const filterList = document.getElementById('mainFilterList');
+
+      // 3-уровневый каталог групп и альбомов
       const bandsCatalog = [
-               {
+        {
           band: "Король и Шут",
+          cover: "images/band-kish.jpg",
+          songsSource: kishSongsMap,
           albums: [
             { title: "Камнем по голове (1996)", songs: ["Смельчак и ветер", "Проказник скоморох", "Верная жена", "Садовник", "Блуждают тени", "Внезапная голова", "Шар голубой", "Злодей и шапка", "От женщин кругом голова", "Рыбак", "Мотоцикл", "Холодное тело", "Дурак и молния", "Леший обиделся", "Два вора и монета", "Любовь и пропеллер", "Камнем по голове", "С тех пор как он ушёл", "В доме суета", "Лесные разбойники", "Мария"] },
             { title: "Будь как дома, Путник... (1997)", songs: ["Король и Шут", "Два друга и разбойники", "Сапоги мертвеца", "Охотник", "Паника в селе", "Истинный убийца", "Лесник", "Помоги мне!", "История о мёртвой женщине", "Кукольный театр", "Валет и дама", "Весёлые тролли", "Он не знает, что такое жить!", "Отец и маски", "Сказка про дракона", "Инструмент", "Собрание"] },
@@ -364,14 +391,25 @@
             { title: "TODD. Акт 2. На краю (2012)", songs: ["Смерть на балу (Ария солиста и Тодда)", "Маленький остров (Ария Ловетт)", "Неупокоенный (Ария Тодда)", "Выход судьи (Ария судьи)", "Христова невеста (Дуэт Элизы и Тодда)", "Священник больше ничего не скажет (Ария Тодда)", "Небесный суд (Дуэт судьи и Тодда)", "Почему ты жива? (Ария Тодда)", "Смерть Ловетт (Ария Тодда)", "На краю (Последняя ария Тодда)"] }
           ]
         },
-
+        {
+          band: "Северный Флот",
+          cover: "images/band-flot.jpg",
+          songsSource: flotSongsMap,
+          albums: [
+            { title: "Всё внутри (2014)", songs: ["Вперёд и вверх", "Стрелы", "Моё сердце", "Рождённый убивать", "Красные реки", "Старый крысолов", "Танцуй, король!", "Кукла", "Харон", "Надвигается северный флот"] },
+            { title: "Мизантропия (2016)", songs: ["Мизантропия", "Презирать и ненавидеть", "Каждую ночь", "210", "Революция на вылет", "Поднимая знамя", "Танцуй, Король!", "Любовь и время", "Последний человек на Земле"] },
+            { title: "Иное (2018)", songs: ["Иное", "Здравствуй, страна!", "Ветер северный", "Ленинград", "Спутник", "Время любить", "Удачи солдат", "Колыбельная", "Акустика"] },
+            { title: "2020 (2021)", songs: ["Мёртвый изнутри", "Пританцовывай", "Снег", "Август", "Я с тобой", "Никто не вправе", "Весна", "В темноте", "Останься"] },
+            { title: "Синглы и внеальбомные треки", songs: ["Вперёд и вверх (сингл-версия)", "Время любить", "Каждую ночь (сингл-версия)", "Самый чёрный день", "Вечно молодым (кавер Смысловые Галлюцинации)", "Лёд и вода", "Предпоследняя песня", "Родина", "Алкоголь и рок-н-ролл", "Не для тебя"] }
+          ]
+        },
         { band: "КняZz", albums: [] },
-        { band: "Северный Флот", albums: [] },
         { band: "Кукрыниксы", albums: [] },
         { band: "Сказки Чёрного Города", albums: [] },
         { band: "Nagart", albums: [] }
       ];
 
+      // Отрисовка 3-уровневого дерева в окне настроек
       bandsCatalog.forEach(bandObj => {
         const bandCard = document.createElement('div');
         bandCard.className = 'tree-band-card';
@@ -410,7 +448,7 @@
         });
 
         bandObj.albums.forEach(alb => {
-          const availableSongs = alb.songs.filter(s => typeof songsData[s] !== 'undefined');
+          const availableSongs = alb.songs.filter(s => bandObj.songsSource && typeof bandObj.songsSource[s] !== 'undefined');
           if (availableSongs.length === 0) return;
 
           const albCard = document.createElement('div');
@@ -449,6 +487,8 @@
             sCb.type = 'checkbox';
             sCb.checked = true;
             sCb.value = songTitle;
+            sCb.dataset.band = bandObj.band;
+            sCb.dataset.cover = bandObj.cover;
 
             sCb.addEventListener('change', () => {
               const allSongsInAlb = Array.from(songsBody.querySelectorAll('input'));
@@ -498,15 +538,20 @@
         sl.style.background = `linear-gradient(to right, #ff5252 ${val}%, #333333 ${val}%)`;
       }
 
-      function playTrackByTitle(title, startTime = 0, shouldPlay = true) {
-        const song = songsData[title];
+      function playTrackObj(trackObj, startTime = 0, shouldPlay = true) {
+        const song = allSongsMap[trackObj.title];
         if (!song) return;
         qAudio.src = song.audio;
         qAudio.currentTime = startTime;
-        qAudio.dataset.currentTitle = title;
-        gTitle.textContent = title.replace(/\s*\([^)]*\)$/, '');
+        qAudio.dataset.currentTitle = trackObj.title;
+        qAudio.dataset.currentBand = trackObj.band;
+        qAudio.dataset.currentCover = trackObj.cover;
+
+        gCover.src = trackObj.cover;
+        const cleanTitle = trackObj.title.replace(/\s*\([^)]*\)$/, '');
+        gTitle.textContent = cleanTitle;
         gPlayer.style.display = 'flex';
-        qText.innerHTML = `Сейчас ${shouldPlay ? 'играет' : 'на паузе'}: <strong style="color:#ff8a80;">Король и Шут — ${gTitle.textContent}</strong>`;
+        qText.innerHTML = `Сейчас ${shouldPlay ? 'играет' : 'на паузе'}: <strong style="color:#ff8a80;">${trackObj.band} — ${cleanTitle}</strong>`;
 
         if (shouldPlay) {
           qAudio.play().catch(() => { gPlayBtn.textContent = '▶'; });
@@ -517,30 +562,76 @@
         }
       }
 
-      function playRandomFromSelected() {
-        const checked = Array.from(filterList.querySelectorAll('.tree-songs-body input:checked')).map(cb => cb.value);
-        const uniqueChecked = [...new Set(checked)];
+      const gVolumeSlider = document.getElementById('gVolumeSlider');
+      const gUpNextTitle = document.getElementById('gUpNextTitle');
+      const mainShuffleMode = document.getElementById('mainShuffleMode');
+      let mainQueue = [];
+      let mainQueueIdx = -1;
 
-        if (uniqueChecked.length === 0) {
-          alert('Выберите хотя бы одну песню в настройках рандома!');
+      if (gVolumeSlider) {
+        fillSlider(gVolumeSlider);
+        gVolumeSlider.addEventListener('input', () => {
+          qAudio.volume = gVolumeSlider.value;
+          fillSlider(gVolumeSlider);
+        });
+      }
+
+      function updateMainNextLabel() {
+        if (!gUpNextTitle) return;
+        if (mainQueue.length <= 1) {
+          gUpNextTitle.textContent = '—';
           return;
         }
+        const nextTrack = mainQueue[(mainQueueIdx + 1) % mainQueue.length];
+        gUpNextTitle.textContent = nextTrack.title.replace(/\s*\([^)]*\)$/, '');
+      }
 
-        const rndTitle = uniqueChecked[Math.floor(Math.random() * uniqueChecked.length)];
-        history = history.slice(0, histIdx + 1);
-        history.push(rndTitle);
-        histIdx = history.length - 1;
-        playTrackByTitle(rndTitle);
+      function buildMainQueue() {
+        const checkedBoxes = Array.from(filterList.querySelectorAll('.tree-songs-body input:checked'));
+        if (checkedBoxes.length === 0) {
+          alert('Выберите хотя бы одну песню в настройках рандома!');
+          return false;
+        }
+        const items = checkedBoxes.map(box => ({
+          title: box.value,
+          band: box.dataset.band || 'Король и Шут',
+          cover: box.dataset.cover || 'images/band-kish.jpg'
+        }));
+
+        if (mainShuffleMode && mainShuffleMode.checked) {
+          for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [items[i], items[j]] = [items[j], items[i]];
+          }
+        }
+        mainQueue = items;
+        mainQueueIdx = 0;
+        return true;
+      }
+
+      function playMainQueueAt(idx) {
+        if (mainQueue.length === 0 && !buildMainQueue()) return;
+        if (idx < 0) idx = mainQueue.length - 1;
+        if (idx >= mainQueue.length) idx = 0;
+        mainQueueIdx = idx;
+        playTrackObj(mainQueue[mainQueueIdx]);
+        updateMainNextLabel();
+      }
+
+      function playRandomFromSelected() {
+        if (buildMainQueue()) playMainQueueAt(0);
+      }
+
+      if (gUpNextTitle) {
+        gUpNextTitle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playMainQueueAt(mainQueueIdx + 1);
+        });
       }
 
       document.getElementById('mainQuickPlayBtn').addEventListener('click', playRandomFromSelected);
-      document.getElementById('gNextBtn').addEventListener('click', playRandomFromSelected);
-      document.getElementById('gPrevBtn').addEventListener('click', () => {
-        if (histIdx > 0) {
-          histIdx--;
-          playTrackByTitle(history[histIdx]);
-        }
-      });
+      document.getElementById('gNextBtn').addEventListener('click', () => playMainQueueAt(mainQueueIdx + 1));
+      document.getElementById('gPrevBtn').addEventListener('click', () => playMainQueueAt(mainQueueIdx - 1));
 
       gPlayBtn.addEventListener('click', () => qAudio.paused ? qAudio.play() : qAudio.pause());
       document.getElementById('gStopBtn').addEventListener('click', () => {
@@ -548,7 +639,8 @@
         qAudio.currentTime = 0;
         gPlayer.style.display = 'none';
       });
-      qAudio.addEventListener('ended', playRandomFromSelected);
+      qAudio.addEventListener('ended', () => playMainQueueAt(mainQueueIdx + 1));
+
 
       qAudio.addEventListener('play', () => {
         gPlayBtn.textContent = '⏸';
@@ -591,14 +683,18 @@
 
       // Открытие окна с текстом по клику на название в мини-плеере
       const mainLyricsModal = document.getElementById('mainLyricsModal');
+      const mainLyricsCover = document.getElementById('mainLyricsCover');
       const mainLyricsTitle = document.getElementById('mainLyricsTitle');
+      const mainLyricsBand = document.getElementById('mainLyricsBand');
       const mainLyricsText = document.getElementById('mainLyricsText');
 
       document.getElementById('globalMiniInfoBtn').addEventListener('click', () => {
         const currentTrack = qAudio.dataset.currentTitle;
-        if (!currentTrack || !songsData[currentTrack]) return;
+        if (!currentTrack || !allSongsMap[currentTrack]) return;
+        mainLyricsCover.src = qAudio.dataset.currentCover || 'images/band-kish.jpg';
+        mainLyricsBand.textContent = qAudio.dataset.currentBand || 'Король и Шут';
         mainLyricsTitle.textContent = currentTrack.replace(/\s*\([^)]*\)$/, '');
-        mainLyricsText.textContent = songsData[currentTrack].lyrics || 'Текст пока не добавлен.';
+        mainLyricsText.textContent = allSongsMap[currentTrack].lyrics || 'Текст пока не добавлен.';
         mainLyricsText.scrollTop = 0;
         mainLyricsModal.style.display = 'flex';
       });
@@ -610,7 +706,7 @@
       const viewerFrame = document.getElementById('pageViewerFrame');
       const guideBtn = document.querySelector('.guitar-guide-btn');
 
-      document.querySelectorAll('a[href="kish.html"], a[href="guitar.html"]').forEach(link => {
+      document.querySelectorAll('a[href="kish.html"], a[href="flot.html"], a[href="guitar.html"]').forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           viewerFrame.src = link.getAttribute('href');
@@ -633,20 +729,24 @@
           if (guideBtn) guideBtn.style.display = '';
 
           if (event.data.trackName) {
-            const matchedKey = songsData[event.data.trackName]
+            const matchedKey = allSongsMap[event.data.trackName]
               ? event.data.trackName
-              : Object.keys(songsData).find(k => k.startsWith(event.data.trackName + ' ('));
+              : Object.keys(allSongsMap).find(k => k.startsWith(event.data.trackName + ' ('));
 
             if (matchedKey) {
-              playTrackByTitle(matchedKey, event.data.currentTime || 0, event.data.isPlaying);
+              const isFlot = typeof flotSongsMap[matchedKey] !== 'undefined' && typeof kishSongsMap[matchedKey] === 'undefined';
+              playTrackObj({
+                title: matchedKey,
+                band: isFlot ? 'Северный Флот' : 'Король и Шут',
+                cover: isFlot ? 'images/band-flot.jpg' : 'images/band-kish.jpg'
+              }, event.data.currentTime || 0, event.data.isPlaying);
             }
           }
         }
       });
     }
-document.querySelectorAll('a[href="kish.html"], a[href="flot.html"], a[href="guitar.html"]').forEach(link => {
-
   </script>
 </body>
 </html>
+<div id="
 

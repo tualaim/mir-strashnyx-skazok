@@ -1661,4 +1661,51 @@ body.theme-guitar .embers-bg { background: radial-gradient(circle at 50% 0%, rgb
   color: #F5F3EF;
   border-color: #A8A39A;
 }
+/* ==========================================
+   ГРОМКОСТЬ И «ДАЛЕЕ» В НИЖНЕМ МИНИ-ПЛЕЕРЕ
+   ========================================== */
+.mini-next-hint {
+  color: #bdbdbd;
+  font-size: 0.78em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-next-hint span {
+  color: #ff8a80;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.mini-next-hint span:hover {
+  text-decoration: underline;
+}
+
+.mini-vol-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-vol-slider {
+  width: 65px;
+}
+
+@media (max-width: 820px) {
+  .mini-vol-box, .mini-next-hint { display: none; }
+}
+/* ==========================================
+   ПОДНИМАЕМ МОДАЛЬНЫЕ ОКНА ПОВЕРХ НИЖНЕГО ПЛЕЕРА
+   ========================================== */
+.modal-overlay {
+  z-index: 10000 !important;
+  padding-bottom: 24px;
+}
+
+.modal-window {
+  max-height: 85vh;
+  margin-bottom: 10px;
+}
 

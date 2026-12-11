@@ -140,11 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button id="groupRandomBtn" class="random-btn">🎲 Случайная песня группы</button>
         <button id="playFavBtn" class="fav-play-btn">❤️ Мои любимые (<span id="favCount">0</span>)</button>
         <button id="openFilterBtn" class="settings-btn">⚙️ Настроить рандомайзер</button>
-        <label class="shuffle-label" title="Если включено, очередь перемешивается заранее">
-          <input type="checkbox" id="shuffleMode" checked>
-          Перемешивать дальше
-        </label>
-      </div>
+            </div>
     `);
 
     let lastQuoteIdx = activeQuotes.indexOf(startQuote);
@@ -226,12 +222,13 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     </div>
 
-    <div id="miniPlayer" class="mini-player">
+        <div id="miniPlayer" class="mini-player">
       <div id="miniInfoBtn" class="mini-info" title="Нажмите, чтобы открыть текст песни">
         <img id="miniCover" class="mini-cover" src="" alt="">
         <div class="mini-text">
           <div id="miniTitle" class="mini-title">Название песни</div>
           <div class="mini-hint">📄 Открыть текст</div>
+          <div id="miniUpNextWrap" class="mini-next-hint">⏭ Далее: <span id="miniUpNextTitle">—</span></div>
         </div>
       </div>
 
@@ -242,6 +239,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <span id="miniCurrentTime" class="time-label mini-time">0:00</span>
         <input type="range" id="miniSeekSlider" class="slider" min="0" max="100" value="0" step="0.1">
         <span id="miniDurationLabel" class="time-label mini-time">0:00</span>
+      </div>
+
+      <div class="mini-vol-box">
+        <span class="volume-icon">🔊</span>
+        <input type="range" id="miniVolumeSlider" class="slider mini-vol-slider" min="0" max="1" value="1" step="0.05" title="Громкость">
       </div>
 
       <button id="miniStopBtn" class="mini-stop-btn" title="Выключить музыку">✕</button>
@@ -259,6 +261,11 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div id="filterList" class="filter-list"></div>
+
+   <label class="shuffle-label" style="display:flex; align-items:center; gap:8px; margin-bottom:14px; cursor:pointer; color:#e0e0e0; font-size:0.95em;">
+     <input type="checkbox" id="shuffleMode" checked style="accent-color:#ff5252; width:16px; height:16px;">
+    Случайный порядок очереди
+   </label>
 
         <button id="applyFilterRandomBtn" class="random-btn" style="width: 100%;">🎲 Запустить с этими настройками</button>
       </div>
@@ -430,13 +437,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateUpNextDisplay() {
-    if (playQueue.length <= 1) {
-      upNextBox.style.display = 'none';
-      return;
-    }
-    upNextBox.style.display = 'flex';
-    const nextIdx = (currentIndex + 1) % playQueue.length;
-    upNextTitle.textContent = playQueue[nextIdx].title;
+    const miniNextWrap = document.getElementById('miniUpNextWrap');
+const miniNextTitle = document.getElementById('miniUpNextTitle');
+if (playQueue.length <= 1) {
+  upNextBox.style.display = 'none';
+  if (miniNextWrap) miniNextWrap.style.display = 'none';
+  return;
+}
+upNextBox.style.display = 'flex';
+if (miniNextWrap) miniNextWrap.style.display = 'block';
+const nextIdx = (currentIndex + 1) % playQueue.length;
+upNextTitle.textContent = playQueue[nextIdx].title;
+if (miniNextTitle) miniNextTitle.textContent = playQueue[nextIdx].title;
+
   }
 
   function formatTime(sec) {
@@ -660,11 +673,28 @@ document.addEventListener('DOMContentLoaded', () => {
     isDraggingSeek = false;
   });
 
-  volumeSlider.addEventListener('input', () => {
-    audio.volume = volumeSlider.value;
-    updateSliderFill(volumeSlider);
-  });
-  updateSliderFill(volumeSlider);
+    const miniVolumeSlider = document.getElementById('miniVolumeSlider');
+  const miniNextTitleBtn = document.getElementById('miniUpNextTitle');
+  if (miniNextTitleBtn) {
+    miniNextTitleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openSongFromQueue(currentIndex + 1);
+    });
+  }
+  if (miniVolumeSlider) {
+    updateSliderFill(miniVolumeSlider);
+    miniVolumeSlider.addEventListener('input', () => {
+      audio.volume = miniVolumeSlider.value;
+      volumeSlider.value = miniVolumeSlider.value;
+      updateSliderFill(miniVolumeSlider);
+      updateSliderFill(volumeSlider);
+    });
+    volumeSlider.addEventListener('input', () => {
+      miniVolumeSlider.value = volumeSlider.value;
+      updateSliderFill(miniVolumeSlider);
+    });
+  }
+
 
   miniPlayBtn.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
   document.getElementById('miniPrevBtn').addEventListener('click', () => openSongFromQueue(currentIndex - 1));

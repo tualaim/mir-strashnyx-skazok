@@ -1,4 +1,4 @@
-const songsData = {
+var songsData = {
   // 1. ВСЁ ВНУТРИ (2014)
   "Вперёд и вверх": { audio: "audio/flot-2014-01.mp3", lyrics: `Вставьте текст песни...` },
   "Стрелы": { audio: "audio/flot-2014-02.mp3", lyrics: `Вставьте текст песни...` },
