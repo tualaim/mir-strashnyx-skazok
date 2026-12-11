@@ -701,49 +701,66 @@
 
       document.getElementById('closeMainLyrics').addEventListener('click', () => { mainLyricsModal.style.display = 'none'; });
       mainLyricsModal.addEventListener('click', e => { if (e.target === mainLyricsModal) mainLyricsModal.style.display = 'none'; });
-
-      // Бесшовное открытие и возврат через postMessage
+      // Бесшовное открытие и возврат через postMessage + поддержка кнопки «Назад» в браузере
       const viewerFrame = document.getElementById('pageViewerFrame');
       const guideBtn = document.querySelector('.guitar-guide-btn');
+
+      function closeViewerFrameUI() {
+        viewerFrame.style.display = 'none';
+        viewerFrame.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (guideBtn) guideBtn.style.display = '';
+      }
 
       document.querySelectorAll('a[href="kish.html"], a[href="flot.html"], a[href="guitar.html"]').forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
-          viewerFrame.src = link.getAttribute('href');
+          const targetPage = link.getAttribute('href');
+          
+          // Сначала записываем шаг в историю (в try/catch, чтобы не падало при открытии с диска)
+          try {
+            history.pushState({ sectionOpen: true, page: targetPage }, '', '#' + targetPage.replace('.html', ''));
+          } catch (err) {}
+
+          viewerFrame.src = targetPage;
           viewerFrame.style.display = 'block';
           document.body.style.overflow = 'hidden';
           if (guideBtn) guideBtn.style.display = 'none';
         });
       });
 
-      window.addEventListener('message', (event) => {
-        if (!event.data) return;
-        if (event.data.type === 'INNER_AUDIO_PLAY') {
-          qAudio.pause();
-          qAudio.currentTime = 0;
-          gPlayer.style.display = 'none';
-        } else if (event.data.type === 'CLOSE_SECTION_FRAME') {
-          viewerFrame.style.display = 'none';
-          viewerFrame.removeAttribute('src');
-          document.body.style.overflow = '';
-          if (guideBtn) guideBtn.style.display = '';
+      // Перехват системной кнопки «Назад»
+      window.addEventListener('popstate', () => {
+        if (viewerFrame.style.display === 'block') {
+          try {
+            const innerWin = viewerFrame.contentWindow;
+            const innerAudio = innerWin.document.getElementById('modalAudio');
+            const innerTitle = innerWin.document.getElementById('modalTitle') || innerWin.document.getElementById('miniTitle');
+            if (innerAudio && innerAudio.src && innerTitle) {
+              const tName = innerTitle.textContent.trim();
+              const wasPlaying = !innerAudio.paused;
+              const sTime = innerAudio.currentTime || 0;
+              innerAudio.pause();
 
-          if (event.data.trackName) {
-            const matchedKey = allSongsMap[event.data.trackName]
-              ? event.data.trackName
-              : Object.keys(allSongsMap).find(k => k.startsWith(event.data.trackName + ' ('));
+              const matchedKey = allSongsMap[tName]
+                ? tName
+                : Object.keys(allSongsMap).find(k => k.startsWith(tName + ' ('));
 
-            if (matchedKey) {
-              const isFlot = typeof flotSongsMap[matchedKey] !== 'undefined' && typeof kishSongsMap[matchedKey] === 'undefined';
-              playTrackObj({
-                title: matchedKey,
-                band: isFlot ? 'Северный Флот' : 'Король и Шут',
-                cover: isFlot ? 'images/band-flot.jpg' : 'images/band-kish.jpg'
-              }, event.data.currentTime || 0, event.data.isPlaying);
+              if (matchedKey) {
+                const isFlot = typeof flotSongsMap[matchedKey] !== 'undefined' && typeof kishSongsMap[matchedKey] === 'undefined';
+                playTrackObj({
+                  title: matchedKey,
+                  band: isFlot ? 'Северный Флот' : 'Король и Шут',
+                  cover: isFlot ? 'images/band-flot.jpg' : 'images/band-kish.jpg'
+                }, sTime, wasPlaying);
+              }
             }
-          }
+          } catch (err) {}
+
+          closeViewerFrameUI();
         }
       });
+
     }
   </script>
 </body>
