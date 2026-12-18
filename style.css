@@ -1785,4 +1785,21 @@ body.theme-main .band-card:hover {
 body.theme-main .band-card:hover h2 {
   color: #ff8a80;
 }
+/* Спокойный серый для описания на карточках и алый для жанра */
+body.theme-main .band-card,
+body.theme-main .band-card:visited,
+body.theme-main .band-card div,
+body.theme-main .band-card p,
+body.theme-main .band-card span {
+  color: #b8b8c0 !important;
+}
 
+body.theme-main .band-card h2 {
+  color: #f3e5ab !important;
+}
+
+body.theme-main .band-card .genre,
+body.theme-main .band-card p:first-of-type {
+  color: #ff8a80 !important;
+  font-weight: bold;
+}

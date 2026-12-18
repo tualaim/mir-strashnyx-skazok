@@ -504,11 +504,28 @@ if (miniNextTitle) miniNextTitle.textContent = playQueue[nextIdx].title;
       durationLabel.textContent = '0:00';
       miniCurrentTime.textContent = '0:00';
       miniDurationLabel.textContent = '0:00';
-      customPlayer.style.display = 'flex';
+            customPlayer.style.display = 'flex';
+
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.title,
+          artist: track.band,
+          album: track.album || '',
+          artwork: modalCover && modalCover.src && modalCover.style.display !== 'none'
+            ? [{ src: modalCover.src, sizes: '512x512', type: 'image/jpeg' }]
+            : []
+        });
+        navigator.mediaSession.setActionHandler('play', () => audio.play());
+        navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => openSongFromQueue(currentIndex - 1));
+        navigator.mediaSession.setActionHandler('nexttrack', () => openSongFromQueue(currentIndex + 1));
+      }
+
       audio.play().catch(() => {
         playPauseBtn.textContent = '▶';
         miniPlayBtn.textContent = '▶';
       });
+
     } else {
       modalLyrics.textContent = 'Текст и аудио для этой песни пока не добавлены.';
       audio.pause();

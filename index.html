@@ -3,117 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мир Страшных Сказок — Дискографии</title><link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text>
+  <title>Мир Страшных Сказок — Дискографии</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-</svg>">
-  <link rel="stylesheet" href="style.css">
-
+  <link rel="icon" type="image/jpeg" href="images/band-kish.jpg">
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #121212;
-      color: #e0e0e0;
-      line-height: 1.6;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-    header {
-      text-align: center;
-      border-bottom: 2px solid #b71c1c;
-      padding-bottom: 20px;
-      margin-bottom: 40px;
-    }
-    h1 {
-      color: #ff5252;
-      font-size: 2.5em;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-    .subtitle {
-      color: #9e9e9e;
-      font-style: italic;
-      margin-top: 0;
-    }
     .bands-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
     }
-    /* Вся карточка теперь является ссылкой */
     .band-card {
       text-decoration: none;
-      color: inherit;
-      background-color: #1e1e1e;
-      border-top: 4px solid #b71c1c;
-      border-radius: 8px;
-      padding: 25px;
+      border-radius: 10px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .band-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 16px rgba(183, 28, 28, 0.25);
-    }
-    .band-card h2 {
-      color: #ffffff;
-      margin-top: 0;
-      margin-bottom: 8px;
-      font-size: 1.5em;
-      transition: color 0.2s ease;
-    }
-    .band-card:hover h2 {
-      color: #ff5252;
-    }
-    .genre {
-      color: #ff8a80;
-      font-size: 0.85em;
-      font-weight: bold;
-      text-transform: uppercase;
+    .band-photo {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 6px;
       margin-bottom: 12px;
+      background-color: #1e1e1e;
     }
-    .description {
-      color: #bdbdbd;
-      font-size: 0.95em;
-      margin-bottom: 20px;
-    }
-    .btn {
-      display: inline-block;
-      text-align: center;
-      background-color: #b71c1c;
+    .guitar-guide-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, #c62828 0%, #8e0000 100%);
       color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 5px;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 30px;
       font-weight: bold;
-      transition: background-color 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      z-index: 750;
+      border: 1px solid #ff5252;
+      transition: transform 0.2s ease;
     }
-    .band-card:hover .btn {
-      background-color: #d32f2f;
+    .guitar-guide-btn:hover {
+      transform: translateY(-3px);
     }
-    footer {
-      text-align: center;
-      margin-top: 50px;
-      padding-top: 20px;
-      border-top: 1px solid #333;
-      color: #757575;
-      font-size: 0.9em;
-    }
-.band-photo {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 15px;
-  background-color: #2a2a2a;
-}
-<link rel="stylesheet" href="style.css">
   </style>
 </head>
 <body class="theme-main">
@@ -181,6 +117,15 @@
         <p class="description">Петербургский коллектив Алексея Горшенёва с глубокой драматичной лирикой и узнаваемым мелодизмом.</p>
       </div>
       <span class="btn">Перейти к альбомам →</span>
+    </a>
+
+
+    <a href="porno.html" class="band-card">
+      <img src="images/band-porno.jpg" alt="Порнофильмы" class="band-photo">
+      <h2>Порнофильмы</h2>
+      <p class="genre">Панк-рок • Социальный панк</p>
+      <p>Московская панк-команда Владимира Котлярова с мощными мелодичными гимнами о свободе и искренности.</p>
+      <span class="card-link">Перейти к альбомам →</span>
     </a>
 
   </main>
@@ -406,7 +351,9 @@
         { band: "КняZz", albums: [] },
         { band: "Кукрыниксы", albums: [] },
         { band: "Сказки Чёрного Города", albums: [] },
-        { band: "Nagart", albums: [] }
+        { band: "Nagart", albums: [] },
+{ band: "Порнофильмы", albums: [] }
+
       ];
 
       // Отрисовка 3-уровневого дерева в окне настроек
@@ -555,6 +502,18 @@
 
         if (shouldPlay) {
           qAudio.play().catch(() => { gPlayBtn.textContent = '▶'; });
+          if ('mediaSession' in navigator) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: cleanTitle,
+              artist: trackObj.band,
+              artwork: [{ src: trackObj.cover, sizes: '512x512', type: 'image/jpeg' }]
+            });
+            navigator.mediaSession.setActionHandler('play', () => qAudio.play());
+            navigator.mediaSession.setActionHandler('pause', () => qAudio.pause());
+            navigator.mediaSession.setActionHandler('previoustrack', () => playMainQueueAt(mainQueueIdx - 1));
+            navigator.mediaSession.setActionHandler('nexttrack', () => playMainQueueAt(mainQueueIdx + 1));
+          }
+
         } else {
           qAudio.pause();
           gPlayBtn.textContent = '▶';
@@ -701,37 +660,41 @@
 
       document.getElementById('closeMainLyrics').addEventListener('click', () => { mainLyricsModal.style.display = 'none'; });
       mainLyricsModal.addEventListener('click', e => { if (e.target === mainLyricsModal) mainLyricsModal.style.display = 'none'; });
-      // Бесшовное открытие и возврат через postMessage + поддержка кнопки «Назад» в браузере
-      const viewerFrame = document.getElementById('pageViewerFrame');
+           // Бесшовное открытие и возврат + 100% рабочая кнопка «Назад» через location.hash
+            const viewerFrame = document.getElementById('pageViewerFrame');
       const guideBtn = document.querySelector('.guitar-guide-btn');
+      let isSectionOpen = false;
 
-      function closeViewerFrameUI() {
+      function hideSectionFrame() {
+        if (!isSectionOpen) return;
+        isSectionOpen = false;
         viewerFrame.style.display = 'none';
-        viewerFrame.removeAttribute('src');
+        viewerFrame.src = ''; // Очищаем src без about:blank
         document.body.style.overflow = '';
         if (guideBtn) guideBtn.style.display = '';
       }
 
-      document.querySelectorAll('a[href="kish.html"], a[href="flot.html"], a[href="guitar.html"]').forEach(link => {
+      document.querySelectorAll('a[href="kish.html"], a[href="flot.html"], a[href="guitar.html"], a[href="porno.html"]').forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           const targetPage = link.getAttribute('href');
-          
-          // Сначала записываем шаг в историю (в try/catch, чтобы не падало при открытии с диска)
-          try {
-            history.pushState({ sectionOpen: true, page: targetPage }, '', '#' + targetPage.replace('.html', ''));
-          } catch (err) {}
-
+          isSectionOpen = true;
           viewerFrame.src = targetPage;
           viewerFrame.style.display = 'block';
           document.body.style.overflow = 'hidden';
           if (guideBtn) guideBtn.style.display = 'none';
+
+          // Добавляем 1 шаг в историю без изменения URL (#), чтобы кнопка «Назад» просто закрыла окно
+          try {
+            window.history.pushState({ section: true }, '');
+          } catch (err) {}
         });
       });
 
-      // Перехват системной кнопки «Назад»
+      // Системная кнопка «Назад» в браузере
       window.addEventListener('popstate', () => {
-        if (viewerFrame.style.display === 'block') {
+        if (isSectionOpen) {
+          // Пробуем забрать трек из фрейма, если он играл
           try {
             const innerWin = viewerFrame.contentWindow;
             const innerAudio = innerWin.document.getElementById('modalAudio');
@@ -757,12 +720,43 @@
             }
           } catch (err) {}
 
-          closeViewerFrameUI();
+          hideSectionFrame();
+        }
+      });
+
+      // Кнопка «← На главную страницу» внутри самой страницы группы
+      window.addEventListener('message', (event) => {
+        if (!event.data) return;
+        if (event.data.type === 'INNER_AUDIO_PLAY') {
+          qAudio.pause();
+          qAudio.currentTime = 0;
+          gPlayer.style.display = 'none';
+        } else if (event.data.type === 'CLOSE_SECTION_FRAME') {
+          if (event.data.trackName) {
+            const matchedKey = allSongsMap[event.data.trackName]
+              ? event.data.trackName
+              : Object.keys(allSongsMap).find(k => k.startsWith(event.data.trackName + ' ('));
+
+            if (matchedKey) {
+              const isFlot = typeof flotSongsMap[matchedKey] !== 'undefined' && typeof kishSongsMap[matchedKey] === 'undefined';
+              playTrackObj({
+                title: matchedKey,
+                band: isFlot ? 'Северный Флот' : 'Король и Шут',
+                cover: isFlot ? 'images/band-flot.jpg' : 'images/band-kish.jpg'
+              }, event.data.currentTime || 0, event.data.isPlaying);
+            }
+          }
+          hideSectionFrame();
         }
       });
 
     }
   </script>
+<script src="songs-porno.js"></script>
+<script>
+  const pornoSongsMap = typeof songsData !== 'undefined' ? { ...songsData } : {};
+</script>
+
 </body>
 </html>
 <div id="
